@@ -42,7 +42,7 @@
 **A5.** In local thermodynamic equilibrium (LTE):
 
 - **A.** $I_\nu = B_\nu(T)$ everywhere
-- **B.** $S_\nu = B_\nu(T_{\rm local})$, but in general $I_\nu \ne B_\nu$
+- **B.** $S_\nu = B_\nu(T_{\mathrm{local}})$, but in general $I_\nu \ne B_\nu$
 - **C.** $J_\nu = B_\nu$ everywhere, including at the surface
 - **D.** the net flux is zero
 
@@ -126,7 +126,7 @@
 
 - **A.** $I(0,\mu)\approx S(\tau = \mu)$ and $F(0)\approx\pi S(\tau = 2/3)$
 - **B.** $I(0,\mu)\approx S(\tau = 1)$ for all $\mu$
-- **C.** $I(0,\mu) = B(T_{\rm eff})$
+- **C.** $I(0,\mu) = B(T_{\mathrm{eff}})$
 - **D.** $F(0)\approx\pi S(\tau = 0)$
 
 **A17.** The solar limb looks darker than the disk centre because:
@@ -201,13 +201,13 @@
 
 **B16.** The plane-parallel transfer equation is $\mu\,dI_\nu/d\tau_\nu =$ \_\_\_\_\_\_\_\_.
 
-**B17.** The emergent intensity of a semi-infinite atmosphere is $I_\nu(0,\mu) = \int_0^\infty$ \_\_\_\_\_\_\_\_.
+**B17.** The emergent intensity of a semi-infinite atmosphere is $I_\nu(0,\mu) =$ \_\_\_\_\_\_\_\_ (write the integral).
 
 **B18.** Eddington's surface boundary condition is $J(0) =$ \_\_\_\_\_\_\_\_.
 
 **B19.** In the diffusion limit, $F = -\dfrac{16\sigma T^3}{3\kappa_R\rho}\times$ \_\_\_\_\_\_\_\_.
 
-**B20.** In a coherent-scattering atmosphere the thermalization depth is $\tau_{\rm th}\sim$ \_\_\_\_\_\_\_\_.
+**B20.** In a coherent-scattering atmosphere the thermalization depth is $\tau_{\mathrm{th}}\sim$ \_\_\_\_\_\_\_\_.
 
 ---
 
@@ -247,14 +247,14 @@
 | A6 | **B** | $\lambda_{\max} = 2.898\times10^{-3}/5800 = 5.0\times10^{-7}$ m. |
 | A7 | **D** | $F = \sigma T^4$, so $2^4 = 16$. |
 | A8 | **A** | $\alpha_\nu\propto n_1B_{12}(1 - g_1n_2/g_2n_1) < 0$: the beam grows exponentially. |
-| A9 | **B** | $j^{\rm sc} = \alpha^{\rm sc}J$, so $S = j/\alpha = J$. |
+| A9 | **B** | $j^{\mathrm{sc}} = \alpha^{\mathrm{sc}}J$, so $S = j/\alpha = J$. |
 | A10 | **C** | $N\approx\tau^2 = 10^4$. |
 
 | Q | Answer | Reason |
 |--|--|----------------|
 | A11 | **C** | $I = I_0e^{-\tau} + S(1 - e^{-\tau})\to S$: the background is forgotten. |
 | A12 | **B** | Where $\tau$ is large, $I$ is pulled down toward $S < I_0$. |
-| A13 | **B** | $B_\nu(T_{\rm top}) > B_\nu(T_{\rm base})$, so the opaque line frequencies look brighter. |
+| A13 | **B** | $B_\nu(T_{\mathrm{top}}) > B_\nu(T_{\mathrm{base}})$, so the opaque line frequencies look brighter. |
 | A14 | **D** | In-scattering depends on $I$ in all other directions through $J$. |
 | A15 | **B** | $\frac{d}{d\tau}[(1 + 1.5\tau)e^{-\tau}] = (0.5 - 1.5\tau)e^{-\tau} = 0$ at $\tau = 1/3$. |
 | A16 | **A** | Exact for $S = a + b\tau$: $I(0,\mu) = a + b\mu$, $F = \pi(a + 2b/3)$. |
@@ -276,14 +276,14 @@
 | B7 | $2.898\times10^{-3}$ |
 | B8 | $\rho\kappa_\nu$ |
 | B9 | $2h\nu^3/c^2$ |
-| B10 | $\varepsilon_\nu B_\nu + (1-\varepsilon_\nu)J_\nu$, with $\varepsilon_\nu = \alpha^a_\nu/(\alpha^a_\nu + \alpha^{\rm sc}_\nu)$ |
+| B10 | $\varepsilon_\nu B_\nu + (1-\varepsilon_\nu)J_\nu$, with $\varepsilon_\nu = \alpha^a_\nu/(\alpha^a_\nu + \alpha^{\mathrm{sc}}_\nu)$ |
 | B11 | $h^4\nu^3/c^2$ |
 | B12 | $\int_0^\tau S_\nu(t)\,e^{-(\tau - t)}\,dt$ |
 | B13 | $S\,(1 - e^{-\tau})$ |
 | B14 | $T_e\,(1 - e^{-\tau_\nu})$ |
 | B15 | one ($I\to a + b(\tau - 1) = S(\tau - 1)$) |
 | B16 | $I_\nu - S_\nu$ |
-| B17 | $S_\nu(t)\,e^{-t/\mu}\,dt/\mu$ |
+| B17 | $\int_0^\infty S_\nu(t)\,e^{-t/\mu}\,dt/\mu$ |
 | B18 | $2H(0)$ |
 | B19 | $dT/dz$ |
 | B20 | $1/\sqrt\varepsilon$ |
@@ -297,10 +297,10 @@ $$I_1\,dA_1\,\frac{dA_2}{r^2}\,d\nu\,dt = I_2\,dA_2\,\frac{dA_1}{r^2}\,d\nu\,dt\
 
 *The Sun.* With the constants given on the question paper:
 
-- $F_\odot = L_\odot/4\pi R_\odot^2 = 6.294\times10^7$ W m$^{-2}$, so $T_{\rm eff} = (F/\sigma)^{1/4} = 5772$ K.
+- $F_\odot = L_\odot/4\pi R_\odot^2 = 6.294\times10^7$ W m$^{-2}$, so $T_{\mathrm{eff}} = (F/\sigma)^{1/4} = 5772$ K.
 - Mean disk intensity $\bar I = F/\pi = 2.003\times10^7$ W m$^{-2}$ sr$^{-1}$.
-- Method 1: the solid angle at 1 AU is $\Omega = \pi(R_\odot/{\rm AU})^2 = 6.794\times10^{-5}$ sr, so $F_\oplus = \bar I\,\Omega = 1361$ W m$^{-2}$.
-- Method 2: the inverse-square law gives $F_\odot(R_\odot/{\rm AU})^2 = 1361$ W m$^{-2}$. The two agree, as they must.
+- Method 1: the solid angle at 1 AU is $\Omega = \pi(R_\odot/{\mathrm{AU}})^2 = 6.794\times10^{-5}$ sr, so $F_\oplus = \bar I\,\Omega = 1361$ W m$^{-2}$.
+- Method 2: the inverse-square law gives $F_\odot(R_\odot/{\mathrm{AU}})^2 = 1361$ W m$^{-2}$. The two agree, as they must.
 
 **C2.** *TE.* Every process is balanced by its inverse, and all distributions take their equilibrium form at **one** temperature: Maxwell velocities, Boltzmann excitation, Saha ionisation, and Planck radiation with $I_\nu = B_\nu(T)$, isotropic, so $F = 0$. Example: the stellar interior, where the radiation is isotropic to about one part in $10^{11}$.
 
@@ -319,7 +319,7 @@ $$B_\nu = \frac{2h\nu^3}{c^2}\,\frac{1}{e^{h\nu/kT}-1}.$$
 
 *Stefan–Boltzmann.* $\int_0^\infty B_\nu d\nu = (2k^4T^4/c^2h^3)(\pi^4/15)$, so $F = \pi B = \sigma T^4$ with $\sigma = 2\pi^5k^4/15c^2h^3 = 5.670\times10^{-8}$ W m$^{-2}$ K$^{-4}$.
 
-*Several temperatures.* Each answers a different question: the **effective** temperature matches the total flux ($F = \sigma T_{\rm eff}^4$); the **brightness** temperature matches the intensity at one frequency; the **colour** temperature matches the spectral slope; the **excitation** temperature matches level populations. They coincide only for a true black body.
+*Several temperatures.* Each answers a different question: the **effective** temperature matches the total flux ($F = \sigma T_{\mathrm{eff}}^4$); the **brightness** temperature matches the intensity at one frequency; the **colour** temperature matches the spectral slope; the **excitation** temperature matches level populations. They coincide only for a true black body.
 
 **C4.** *Einstein relations.* For a transition $1\leftrightarrow2$ the rates per unit volume are $n_2A_{21}$ (spontaneous emission), $n_1B_{12}\bar J$ (absorption) and $n_2B_{21}\bar J$ (stimulated emission). In TE, detailed balance holds and the populations are Boltzmann, so
 $$\bar J = \frac{A_{21}/B_{21}}{(g_1B_{12}/g_2B_{21})\,e^{h\nu/kT} - 1}.$$
@@ -333,8 +333,8 @@ If $n_2/g_2 > n_1/g_1$ (a population inversion), $\alpha_\nu < 0$ and the beam g
 
 **C5.** *Absorption versus scattering.* In true absorption the photon's energy becomes heat in the gas, and the gas later re-emits according to its temperature. In scattering the photon only changes direction and keeps its energy, so it carries no information about the local temperature.
 
-*Mixed source function.* The emission is thermal emission plus scattered light, $j = \alpha^aB + \alpha^{\rm sc}J$, and the total opacity is $\alpha = \alpha^a + \alpha^{\rm sc}$. Dividing,
-$$S = \varepsilon B + (1 - \varepsilon)J,\qquad \varepsilon = \frac{\alpha^a}{\alpha^a + \alpha^{\rm sc}}.$$
+*Mixed source function.* The emission is thermal emission plus scattered light, $j = \alpha^aB + \alpha^{\mathrm{sc}}J$, and the total opacity is $\alpha = \alpha^a + \alpha^{\mathrm{sc}}$. Dividing,
+$$S = \varepsilon B + (1 - \varepsilon)J,\qquad \varepsilon = \frac{\alpha^a}{\alpha^a + \alpha^{\mathrm{sc}}}.$$
 $\varepsilon$ is the probability that an interaction destroys the photon; $1 - \varepsilon$ is the single-scattering albedo.
 
 *Random walk.* After $N$ random steps of length $\ell$, $\langle R^2\rangle = N\ell^2$, so escaping from optical depth $\tau$ takes $N\approx\tau^2$ steps. For the Sun:
@@ -345,7 +345,7 @@ $\varepsilon$ is the probability that an interaction destroys the photon; $1 - \
 
 **C6.** *Photons in phase space.* Let $f(\mathbf r,\mathbf p,t)$ be the photon number per unit phase-space volume. Counting the energy that crosses an area $dA$ gives $I_\nu = (h^4\nu^3/c^2)f$.
 
-*Conservation.* Photon number changes only through interactions with matter (the Boltzmann equation): $\partial_t f + c\,\hat{\mathbf n}\cdot\nabla f = (\partial f/\partial t)_{\rm coll}$. Multiplying by $h^4\nu^3/c^3$:
+*Conservation.* Photon number changes only through interactions with matter (the Boltzmann equation): $\partial_t f + c\,\hat{\mathbf n}\cdot\nabla f = (\partial f/\partial t)_{\mathrm{coll}}$. Multiplying by $h^4\nu^3/c^3$:
 $$\frac1c\frac{\partial I_\nu}{\partial t} + \hat{\mathbf n}\cdot\nabla I_\nu = \text{gains} - \text{losses}.$$
 
 *The terms.* Five processes change the beam:
@@ -372,7 +372,7 @@ the background dimmed by the whole column, plus the light of every layer dimmed 
 
 *MIT two-layer star.* A thick base supplies $I_0 = B_\nu(T_H)$; the thin layer has $S = B_\nu(T_C)$. In the continuum we see the hot base; at the lines, the cooler layer. If the layer is hotter (an inversion), the lines appear in emission.
 
-*Numbers.* $B_\lambda(6500\,{\rm K}) = 3.474\times10^{13}$ and $B_\lambda(4500\,{\rm K}) = 7.551\times10^{12}$ W m$^{-3}$ sr$^{-1}$. Continuum: $I_c = B_He^{-0.02} + B_C(1 - e^{-0.02}) = 0.9845\,B_H$. Line: $I_l = B_He^{-2.02} + B_C(1 - e^{-2.02}) = 0.321\,B_H$. The **depth is $1 - I_l/I_c = 0.67$**. As $\tau\to\infty$, $I_l\to B_C$, so the **maximum depth is $1 - B_C/I_c = 0.78$**: a saturated line measures the temperature contrast.
+*Numbers.* $B_\lambda(6500\,{\mathrm{K}}) = 3.474\times10^{13}$ and $B_\lambda(4500\,{\mathrm{K}}) = 7.551\times10^{12}$ W m$^{-3}$ sr$^{-1}$. Continuum: $I_c = B_He^{-0.02} + B_C(1 - e^{-0.02}) = 0.9845\,B_H$. Line: $I_l = B_He^{-2.02} + B_C(1 - e^{-2.02}) = 0.321\,B_H$. The **depth is $1 - I_l/I_c = 0.67$**. As $\tau\to\infty$, $I_l\to B_C$, so the **maximum depth is $1 - B_C/I_c = 0.78$**: a saturated line measures the temperature contrast.
 
 **C8.** *Derivation.* For $S = a + b\tau$, using $\int_0^\infty e^{-t/\mu}dt/\mu = 1$ and $\int_0^\infty te^{-t/\mu}dt/\mu = \mu$:
 $$I(0,\mu) = a + b\mu = S(\tau = \mu),\qquad F(0) = 2\pi\int_0^1(a + b\mu)\mu\,d\mu = \pi\Big(a + \frac{2b}{3}\Big) = \pi S(\tau = 2/3).$$
@@ -405,7 +405,7 @@ It is a harmonic mean, so the flux leaks through the most transparent frequencie
 
 **C10.** *Physics.* Near the surface photons escape and none come back from space, so $J < B$. Scattering ties $S$ to $J$, so $S < B$ as well, even though the gas is isothermal. A photon is destroyed with probability $\varepsilon$ per interaction, so it survives about $1/\varepsilon$ scatterings and random-walks $\sim1/\sqrt\varepsilon$ optical depths. Within that depth of the surface the radiation "feels" the open boundary.
 
-*Exact results.* $S(0) = \sqrt\varepsilon\,B$, and $S\to B$ only below the thermalization depth $\tau_{\rm th}\sim1/\sqrt\varepsilon$. For $\varepsilon = 10^{-4}$: $S(0) = 0.01\,B$ and $\tau_{\rm th}\sim100$.
+*Exact results.* $S(0) = \sqrt\varepsilon\,B$, and $S\to B$ only below the thermalization depth $\tau_{\mathrm{th}}\sim1/\sqrt\varepsilon$. For $\varepsilon = 10^{-4}$: $S(0) = 0.01\,B$ and $\tau_{\mathrm{th}}\sim100$.
 
 *Eddington solution.* $\frac13J'' = \varepsilon(J - B)$ gives $J = B + Ce^{-\sqrt{3\varepsilon}\,\tau}$. The boundary condition $J(0) = \frac23J'(0)$ gives $C = -B/(1 + 2\sqrt{\varepsilon/3})$, so
 $$J(\tau) = B\Big[1 - \frac{e^{-\sqrt{3\varepsilon}\,\tau}}{1 + 2\sqrt{\varepsilon/3}}\Big],\qquad S(0)\approx\frac{2}{\sqrt3}\sqrt\varepsilon\,B = 1.15\sqrt\varepsilon\,B,$$
