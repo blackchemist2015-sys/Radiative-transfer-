@@ -2,6 +2,7 @@
 # Build the two course PDFs from the Markdown lectures:
 #   Radiative_Transfer_Course.pdf   (courses/radiative-transfer, RT*.md)
 #   Stellar_Atmospheres_Course.pdf  (courses/stellar-atmospheres, SA*.md)
+#   RT1-RT4_Question_Bank.pdf       (courses/radiative-transfer, QB_*.md)
 # Requirements: pandoc (>= 2.19), Node.js with `katex` and `playwright-core`
 # in $NODE_DIR, and a Chromium/headless-shell binary ($CHROME).
 set -euo pipefail
@@ -29,3 +30,4 @@ build_course () {
 }
 build_course radiative-transfer  title_rt.md Radiative_Transfer_Course.pdf  RT
 build_course stellar-atmospheres title_sa.md Stellar_Atmospheres_Course.pdf SA
+build_course radiative-transfer  title_qb.md RT1-RT4_Question_Bank.pdf     QB_
