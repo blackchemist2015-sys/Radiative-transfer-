@@ -1,6 +1,6 @@
 ---
 title: "Radiative Transfer — Question Bank"
-subtitle: "Lectures RT1–RT4 · 20 multiple-choice, 20 completion and 10 essay questions, with answer key and model answers"
+subtitle: "Lectures RT1–RT4 · 20 multiple-choice, 20 completion and 4 essay questions, with answer key and model answers"
 ---
 
 ::: {.titlepage}

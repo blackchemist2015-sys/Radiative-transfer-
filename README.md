@@ -30,7 +30,7 @@ Take Course A first; Course B uses its results. Every lecture follows the same s
 | RT6 | [How the problem was solved: a history](courses/radiative-transfer/RT6_history.md) | Schuster, Schwarzschild, Eddington, Milne, Hopf, Chandrasekhar → ALI, 3D |
 | RT7 | [Final exam with complete solutions](courses/radiative-transfer/RT7_final_exam.md) | short answers, 8 problems, 3 further-topic questions, essay |
 | RT8 | [Formula sheet](courses/radiative-transfer/RT8_formula_sheet.md) | |
-| QB | [Question bank, Lectures RT1–RT4](courses/radiative-transfer/QB_RT1-RT4_question_bank.md) | 20 multiple-choice, 20 completion and 10 essay questions, with answer key and model answers ([PDF](RT1-RT4_Question_Bank.pdf); [Word, teacher copy](RT1-RT4_Question_Bank.docx) with each answer below its question; [Word, student copy](RT1-RT4_Question_Bank_Student.docx) with questions only and answer spaces; editable equations) |
+| QB | [Question bank, Lectures RT1–RT4](courses/radiative-transfer/QB_RT1-RT4_question_bank.md) | 20 multiple-choice, 20 completion and 4 essay questions, with answer key and model answers ([PDF](RT1-RT4_Question_Bank.pdf); [Word, teacher copy](RT1-RT4_Question_Bank.docx) with each answer below its question; [Word, student copy](RT1-RT4_Question_Bank_Student.docx) with questions only and answer spaces; editable equations) |
 
 ## Course B — Stellar Atmospheres ([`courses/stellar-atmospheres/`](courses/stellar-atmospheres))
 

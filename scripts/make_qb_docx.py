@@ -73,7 +73,7 @@ def wordify(md):
 def merge(md):
     paper, key = md.split("\n# Answer Key and Model Answers\n")
     mcq, fill, essays = parse_key(key)
-    assert len(mcq) == 20 and len(fill) == 20 and len(essays) == 10, (len(mcq), len(fill), len(essays))
+    assert len(mcq) == 20 and len(fill) == 20 and len(essays) == 4, (len(mcq), len(fill), len(essays))
     paper = paper.replace("The answer key and model answers follow the question paper.",
                           "Each answer is printed directly below its question.")
     out, pending = [], None
@@ -118,7 +118,7 @@ def student(md):
             out.append(f"**Answer:** {BLANK}")      # under the options list
             in_mcq = False
         elif block.startswith("## Part C"):
-            out.append("*Answer any four questions on separate answer sheets. "
+            out.append("*Answer all four questions on separate answer sheets. "
                        "Show your derivations and give numerical answers with units.*")
     return "\n\n".join(out) + "\n"
 
