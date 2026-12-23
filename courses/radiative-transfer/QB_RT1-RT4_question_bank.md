@@ -113,12 +113,12 @@
 - **C.** stimulated emission
 - **D.** scattering *into* the beam from other directions
 
-**A15.** For $S(\tau) = 1 + 1.5\tau$, the contribution to the emergent intensity at disk centre, $S(\tau)e^{-\tau}$, is largest at:
+**A15.** Looking into a uniform, very thick gas, most of the light we receive comes from a depth of about:
 
-- **A.** $\tau = 0$
-- **B.** $\tau = 1/3$
-- **C.** $\tau = 2/3$
-- **D.** $\tau = 1$
+- **A.** $\tau\approx0$, the very surface
+- **B.** $\tau\approx1$
+- **C.** $\tau\approx10$
+- **D.** every depth equally
 
 ### Lecture RT4
 
@@ -175,21 +175,21 @@
 
 ### Lecture RT2
 
-**B6.** The Planck function is $B_\nu(T) =$ \_\_\_\_\_\_\_\_.
+**B6.** The spectrum of a black body depends only on its \_\_\_\_\_\_\_\_.
 
 **B7.** Wien's displacement law: $\lambda_{\max}T =$ \_\_\_\_\_\_\_\_ m K.
 
 **B8.** The absorption coefficient can be written $\alpha_\nu = n\sigma_\nu =$ \_\_\_\_\_\_\_\_.
 
-**B9.** The Einstein relations are $g_1B_{12} = g_2B_{21}$ and $A_{21} =$ \_\_\_\_\_\_\_\_ $B_{21}$.
+**B9.** Because it is proportional to the light already present, stimulated emission is treated as negative \_\_\_\_\_\_\_\_.
 
 **B10.** With both true absorption and scattering, the source function is $S_\nu =$ \_\_\_\_\_\_\_\_.
 
 ### Lecture RT3
 
-**B11.** In terms of the photon phase-space distribution function, $I_\nu =$ \_\_\_\_\_\_\_\_ $f$.
+**B11.** The term that couples all directions and makes the transfer equation hard to solve is scattering \_\_\_\_\_\_\_\_ the beam.
 
-**B12.** The formal solution is $I_\nu(\tau) = I_\nu(0)e^{-\tau} +$ \_\_\_\_\_\_\_\_.
+**B12.** In the formal solution, the light from each layer reaches the observer dimmed by the gas \_\_\_\_\_\_\_\_ it.
 
 **B13.** For a uniform slab with constant $S$: $I = I_0e^{-\tau} +$ \_\_\_\_\_\_\_\_.
 
@@ -201,11 +201,11 @@
 
 **B16.** The plane-parallel transfer equation is $\mu\,dI_\nu/d\tau_\nu =$ \_\_\_\_\_\_\_\_.
 
-**B17.** The emergent intensity of a semi-infinite atmosphere is $I_\nu(0,\mu) =$ \_\_\_\_\_\_\_\_ (write the integral).
+**B17.** Towards the limb of the Sun we see \_\_\_\_\_\_\_\_ and cooler layers, so the limb looks darker.
 
 **B18.** Eddington's surface boundary condition is $J(0) =$ \_\_\_\_\_\_\_\_.
 
-**B19.** In the diffusion limit, $F = -\dfrac{16\sigma T^3}{3\kappa_R\rho}\times$ \_\_\_\_\_\_\_\_.
+**B19.** Deep inside a star, radiation carries energy outward by \_\_\_\_\_\_\_\_, like heat through a wall.
 
 **B20.** In a coherent-scattering atmosphere the thermalization depth is $\tau_{\mathrm{th}}\sim$ \_\_\_\_\_\_\_\_.
 
@@ -217,21 +217,21 @@
 
 **C2.** (RT1) Define thermodynamic equilibrium (TE), local thermodynamic equilibrium (LTE) and non-LTE (NLTE). Explain why the statement "in LTE, $I_\nu = B_\nu$" is wrong, and give one place in a star where each regime applies.
 
-**C3.** (RT2) Derive the Planck function from the density of photon states and Bose–Einstein statistics. Obtain its Rayleigh–Jeans and Wien limits, Wien's displacement law and the Stefan–Boltzmann law, and explain why astronomers use several different "temperatures".
+**C3.** (RT2) What is a black body? Explain in words why the Planck spectrum rises and then falls, and how it changes with temperature. State Wien's displacement law and the Stefan–Boltzmann law, and use them to find where the Sun's spectrum peaks ($T = 5772$ K) and how much more power per square metre a star twice as hot emits. Explain why astronomers use several different "temperatures".
 
-**C4.** (RT2) Derive the Einstein relations. Explain why stimulated emission is treated as negative absorption, how masers arise, and why stimulated emission matters for the 21-cm line but hardly at all for H$\alpha$ in the Sun.
+**C4.** (RT2) Describe the three ways a two-level atom interacts with radiation. Explain what the Einstein relations say and why they hold even far from equilibrium, why stimulated emission is treated as negative absorption, how masers arise, and why stimulated emission matters for the 21-cm line but hardly at all for H$\alpha$ in the Sun.
 
 **C5.** (RT2) Distinguish true absorption from scattering. Derive $S = \varepsilon B + (1-\varepsilon)J$ and explain the meaning of $\varepsilon$. Use the random walk to estimate how long light takes to leave the Sun if only Thomson scattering acts.
 
-**C6.** (RT3) Derive the general radiative transfer equation from photon conservation. Name each gain and loss term, explain why the equation is hard to solve, and describe how the static, plane-parallel and spherical forms follow from added assumptions.
+**C6.** (RT3) Explain how the radiative transfer equation is built by "photon bookkeeping". List the processes that add photons to a beam and those that remove them, explain why scattering into the beam makes the equation hard to solve, and describe which assumption leads to the static, plane-parallel and spherical forms.
 
 **C7.** (RT3) Derive the formal solution and the uniform-slab solution, and discuss their thin and thick limits. Use them to explain Kirchhoff's three laws of spectroscopy and the MIT two-layer star. For a base at 6500 K under a 4500 K layer with $\tau = 0.02$ in the continuum and $\tau = 2.02$ at the centre of H$\alpha$, find the line depth and the maximum possible depth.
 
 **C8.** (RT4) Derive the Eddington–Barbier relations for a linear source function. Explain limb darkening. Given the solar limb darkening at 500 nm, $I(\mu)/I(1) = 0.36 + 0.64\mu$ with $I(1) = 4.0\times10^{13}$ W m$^{-3}$ sr$^{-1}$, find the temperature at $\tau_{500} = 0$, 0.5 and 1 in LTE, and interpret the result.
 
-**C9.** (RT4) Take the zeroth and first moments of the plane-parallel transfer equation. Explain the closure problem, state radiative equilibrium, and describe the Eddington approximation and its boundary condition. Derive the diffusion approximation and the Rosseland mean, and explain which mean opacity should be used for which purpose.
+**C9.** (RT4) Explain in words what the moments $J$, $H$ and $K$ describe, why the moment equations never close on their own, and how the Eddington approximation closes them. State the condition of radiative equilibrium and what it determines. Explain why energy diffuses out of a stellar interior, why the Rosseland mean is a harmonic mean, and which mean opacity is used for which purpose.
 
-**C10.** (RT4) For an isothermal atmosphere with $S = \varepsilon B + (1-\varepsilon)J$, explain physically why $S < B$ near the surface, state the exact surface value and the thermalization depth, solve the problem in the Eddington approximation, and explain why $\Lambda$-iteration converges so slowly when $\varepsilon\ll1$.
+**C10.** (RT4) An isothermal atmosphere has $S = \varepsilon B + (1-\varepsilon)J$. Explain physically why $S$ falls below $B$ near the surface, give the surface value and the thermalization depth, and explain why $\Lambda$-iteration converges so slowly when $\varepsilon\ll1$.
 
 # Answer Key and Model Answers
 
@@ -256,7 +256,7 @@
 | A12 | **B** | Where $\tau$ is large, $I$ is pulled down toward $S < I_0$. |
 | A13 | **B** | $B_\nu(T_{\mathrm{top}}) > B_\nu(T_{\mathrm{base}})$, so the opaque line frequencies look brighter. |
 | A14 | **D** | In-scattering depends on $I$ in all other directions through $J$. |
-| A15 | **B** | $\frac{d}{d\tau}[(1 + 1.5\tau)e^{-\tau}] = (0.5 - 1.5\tau)e^{-\tau} = 0$ at $\tau = 1/3$. |
+| A15 | **B** | Light from deeper layers is dimmed by $e^{-\tau}$, so we see only about one optical depth in (the "foggy street of lamps"). |
 | A16 | **A** | Exact for $S = a + b\tau$: $I(0,\mu) = a + b\mu$, $F = \pi(a + 2b/3)$. |
 | A17 | **B** | Along an oblique ray, $\tau = 1$ is reached at vertical depth $\mu$, where $T$ is lower. |
 | A18 | **B** | $1/\kappa_R$ averages $1/\kappa_\nu$ (conductances in parallel), so flux leaks through the windows. |
@@ -272,20 +272,20 @@
 | B3 | $j_\nu/\alpha_\nu$ |
 | B4 | $1.086$ (that is, $2.5\log_{10}e$) |
 | B5 | $1361$ |
-| B6 | $\dfrac{2h\nu^3}{c^2}\,\dfrac{1}{e^{h\nu/kT}-1}$ |
+| B6 | temperature |
 | B7 | $2.898\times10^{-3}$ |
 | B8 | $\rho\kappa_\nu$ |
-| B9 | $2h\nu^3/c^2$ |
+| B9 | absorption |
 | B10 | $\varepsilon_\nu B_\nu + (1-\varepsilon_\nu)J_\nu$, with $\varepsilon_\nu = \alpha^a_\nu/(\alpha^a_\nu + \alpha^{\mathrm{sc}}_\nu)$ |
-| B11 | $h^4\nu^3/c^2$ |
-| B12 | $\int_0^\tau S_\nu(t)\,e^{-(\tau - t)}\,dt$ |
+| B11 | into |
+| B12 | in front of (the factor $e^{-(\tau-t)}$) |
 | B13 | $S\,(1 - e^{-\tau})$ |
 | B14 | $T_e\,(1 - e^{-\tau_\nu})$ |
 | B15 | one ($I\to a + b(\tau - 1) = S(\tau - 1)$) |
 | B16 | $I_\nu - S_\nu$ |
-| B17 | $\int_0^\infty S_\nu(t)\,e^{-t/\mu}\,dt/\mu$ |
+| B17 | higher |
 | B18 | $2H(0)$ |
-| B19 | $dT/dz$ |
+| B19 | diffusion (a random walk of photons) |
 | B20 | $1/\sqrt\varepsilon$ |
 
 ## Part C — Model answers
@@ -310,26 +310,25 @@ $$I_1\,dA_1\,\frac{dA_2}{r^2}\,d\nu\,dt = I_2\,dA_2\,\frac{dA_1}{r^2}\,d\nu\,dt\
 
 *Why "$I_\nu = B_\nu$ in LTE" is wrong.* At the surface no radiation comes in from space, so $I_\nu(\mu<0) = 0$ while $B_\nu\ne0$. More generally, the intensity at a point is a weighted sum of $S = B$ from many depths at different temperatures, so $I_\nu\ne B_\nu$. If $I$ were $B$ everywhere, there would be no net flux, and stars would not shine.
 
-**C3.** *Derivation.* (1) The number of photon modes per unit volume in $d\nu$ is $8\pi\nu^2/c^3$, counting two polarisations. (2) Photons are bosons with zero chemical potential, so the mean occupation per mode is $\bar n = 1/(e^{h\nu/kT}-1)$. (3) The energy density is $u_\nu = (8\pi\nu^2/c^3)\,h\nu\,\bar n$. For isotropic radiation $u_\nu = 4\pi I_\nu/c$, so
-$$B_\nu = \frac{2h\nu^3}{c^2}\,\frac{1}{e^{h\nu/kT}-1}.$$
+**C3.** *What a black body is.* A black body absorbs every photon that falls on it, and is therefore also the best possible emitter. The best example is a closed oven with a tiny hole: light entering the hole is absorbed long before it can come out. When the oven is hot, the light leaking out has a spectrum that depends **only on temperature**, not on what the oven is made of. That universal spectrum is the Planck function $B_\nu(T)$.
 
-*Limits.* For $h\nu\ll kT$ (radio), $e^x - 1\approx x$ and $B_\nu\approx 2\nu^2kT/c^2$ (Rayleigh–Jeans): linear in $T$ and without $h$. For $h\nu\gg kT$ (UV), $B_\nu\approx(2h\nu^3/c^2)e^{-h\nu/kT}$ (Wien): exponentially sensitive to $T$.
+*Why the curve rises and falls.* Two effects compete. The number of "slots" (modes) available to photons grows with frequency, as $\nu^2$, which makes the curve rise. But each photon costs energy $h\nu$, and thermal energy $kT$ cannot pay for very expensive photons, so their number falls off exponentially, as $e^{-h\nu/kT}$. Rising slots times falling occupation gives a peak. At low frequency (radio) the curve is simply proportional to $T$ (Rayleigh–Jeans); at high frequency (UV) it falls exponentially and is very sensitive to $T$ (Wien tail). A hotter body is brighter at **every** wavelength, so Planck curves never cross.
 
-*Wien's law.* Setting $dB_\nu/d\nu = 0$ gives $3(1 - e^{-x}) = x$, so $x = h\nu/kT = 2.821$. For $B_\lambda$, $5(1 - e^{-y}) = y$ gives $y = 4.965$, so $\lambda_{\max}T = 2.898\times10^{-3}$ m K. The two peaks differ ($\lambda_{\max}\ne c/\nu_{\max}$) because $B_\lambda = (c/\lambda^2)B_\nu$.
+*Wien's law: colour is a thermometer.* $\lambda_{\max}T = 2.898\times10^{-3}$ m K. For the Sun, $\lambda_{\max} = 2.898\times10^{-3}/5772 = 5.0\times10^{-7}$ m $= 500$ nm, in the green–blue. Cool red stars peak in the infrared, hot blue stars in the ultraviolet.
 
-*Stefan–Boltzmann.* $\int_0^\infty B_\nu d\nu = (2k^4T^4/c^2h^3)(\pi^4/15)$, so $F = \pi B = \sigma T^4$ with $\sigma = 2\pi^5k^4/15c^2h^3 = 5.670\times10^{-8}$ W m$^{-2}$ K$^{-4}$.
+*Stefan–Boltzmann: brightness rises steeply.* $F = \sigma T^4$. A star twice as hot emits $2^4 = 16$ times more power per square metre.
 
-*Several temperatures.* Each answers a different question: the **effective** temperature matches the total flux ($F = \sigma T_{\mathrm{eff}}^4$); the **brightness** temperature matches the intensity at one frequency; the **colour** temperature matches the spectral slope; the **excitation** temperature matches level populations. They coincide only for a true black body.
+*Several temperatures.* Each answers a different question. The **effective** temperature gives the same total flux ($F = \sigma T_{\mathrm{eff}}^4$). The **brightness** temperature gives the same intensity at one frequency (used in radio astronomy). The **colour** temperature gives the same spectral shape. The **excitation** temperature reproduces the level populations. They coincide only for a true black body; a real star's layers have different temperatures, so the numbers differ.
 
-**C4.** *Einstein relations.* For a transition $1\leftrightarrow2$ the rates per unit volume are $n_2A_{21}$ (spontaneous emission), $n_1B_{12}\bar J$ (absorption) and $n_2B_{21}\bar J$ (stimulated emission). In TE, detailed balance holds and the populations are Boltzmann, so
-$$\bar J = \frac{A_{21}/B_{21}}{(g_1B_{12}/g_2B_{21})\,e^{h\nu/kT} - 1}.$$
-This must equal $B_\nu(T)$ at every temperature, which requires $g_1B_{12} = g_2B_{21}$ and $A_{21} = (2h\nu^3/c^2)B_{21}$. The coefficients depend only on the atom, so the relations hold out of equilibrium too.
+**C4.** *Three processes.* (1) **Absorption:** a photon lifts the atom from level 1 to level 2. (2) **Spontaneous emission:** an excited atom drops to level 1 by itself and emits a photon in a random direction. (3) **Stimulated emission:** a passing photon triggers an excited atom to emit a second photon identical to the first (same frequency, direction and phase): "photon cloning".
 
-*Negative absorption.* Stimulated emission is proportional to the light already present, like absorption, and produces a photon identical to the incoming one. It is therefore subtracted from absorption:
-$$\alpha_\nu = \frac{h\nu}{4\pi}n_1B_{12}\Big(1 - \frac{g_1n_2}{g_2n_1}\Big)\phi(\nu).$$
-If $n_2/g_2 > n_1/g_1$ (a population inversion), $\alpha_\nu < 0$ and the beam grows as $e^{|\tau|}$: a maser. Examples are OH and H$_2$O masers in star-forming regions and in the envelopes of AGB stars.
+*Einstein relations.* The three rates are described by coefficients $B_{12}$, $A_{21}$ and $B_{21}$. Einstein required that, in thermodynamic equilibrium, the radiation must come out as the Planck spectrum at every temperature. That is possible only if
+$$g_1B_{12} = g_2B_{21},\qquad A_{21} = \frac{2h\nu^3}{c^2}B_{21}.$$
+The coefficients describe the atom itself, not its surroundings, so once found in equilibrium they hold everywhere, even far from equilibrium. Knowing one coefficient gives the other two.
 
-*21 cm versus H$\alpha$.* In LTE the correction factor is $1 - e^{-h\nu/kT}$. For 21 cm at 100 K, $h\nu/kT = 6.8\times10^{-4}$, so stimulated emission cancels 99.93 % of the absorption. For H$\alpha$ at 5772 K, $h\nu/kT = 3.8$ and the factor is 0.98, only a 2 % correction. Stimulated emission matters whenever $h\nu\lesssim kT$, that is, in the radio.
+*Negative absorption and masers.* Stimulated emission, like absorption, is proportional to the light already present, but it *adds* photons. It is therefore subtracted from the absorption: the net absorption is proportional to $n_1(1 - g_1n_2/g_2n_1)$. If more atoms sit in the upper level than the lower one (per state), a **population inversion**, the net absorption becomes negative and the beam grows instead of fading. That is a laser in the laboratory and a **maser** in space, for example OH and H$_2$O masers in star-forming regions and in the envelopes of red giants.
+
+*21 cm versus H$\alpha$.* In LTE the absorption is reduced by the factor $1 - e^{-h\nu/kT}$. For the 21-cm line at 100 K, $h\nu\ll kT$ and stimulated emission cancels 99.93 % of the absorption. For H$\alpha$ in the Sun, $h\nu\approx3.8\,kT$ and the correction is only 2 %. Rule of thumb: stimulated emission matters whenever $h\nu\lesssim kT$, that is, at radio wavelengths.
 
 **C5.** *Absorption versus scattering.* In true absorption the photon's energy becomes heat in the gas, and the gas later re-emits according to its temperature. In scattering the photon only changes direction and keeps its energy, so it carries no information about the local temperature.
 
@@ -343,24 +342,25 @@ $\varepsilon$ is the probability that an interaction destroys the photon; $1 - \
 2. $\ell = 1/(n_e\sigma_T) = 2.1$ cm, so $\tau = R_\odot/\ell = 3.3\times10^{10}$.
 3. $t = N\ell/c = R_\odot^2/(\ell c) = 7.7\times10^{10}$ s $\approx$ **2400 years**, compared with 2.3 s for a straight flight. With realistic, higher core opacities the answer is $10^4$–$10^5$ years.
 
-**C6.** *Photons in phase space.* Let $f(\mathbf r,\mathbf p,t)$ be the photon number per unit phase-space volume. Counting the energy that crosses an area $dA$ gives $I_\nu = (h^4\nu^3/c^2)f$.
+**C6.** *Bookkeeping.* Follow one narrow beam of light through matter. In empty space photons fly straight and nothing changes: the intensity is constant. Matter changes the beam in two ways, and the transfer equation simply states that the **change of the beam = gains − losses**.
 
-*Conservation.* Photon number changes only through interactions with matter (the Boltzmann equation): $\partial_t f + c\,\hat{\mathbf n}\cdot\nabla f = (\partial f/\partial t)_{\mathrm{coll}}$. Multiplying by $h^4\nu^3/c^3$:
-$$\frac1c\frac{\partial I_\nu}{\partial t} + \hat{\mathbf n}\cdot\nabla I_\nu = \text{gains} - \text{losses}.$$
+*Losses (photons taken out of the beam):*
 
-*The terms.* Five processes change the beam:
+- **true absorption:** the photon is destroyed and its energy heats the gas;
+- **scattering out of the beam:** the photon survives but leaves in another direction.
 
-- true absorption, $-\kappa_\nu\rho I_\nu$ (energy goes into the gas);
-- stimulated emission, $\propto I_\nu$, folded into $\kappa_\nu$ as negative absorption;
-- thermal emission, $+j_\nu$ ($= \kappa_\nu\rho B_\nu$ in LTE);
-- scattering out of the beam, $-\sigma_\nu\rho I_\nu$;
-- scattering into the beam, $+\frac{\sigma_\nu\rho}{4\pi}\iint R(\nu',\nu;\hat{\mathbf n}',\hat{\mathbf n})I_{\nu'}\,d\Omega'd\nu'$, which for coherent isotropic scattering is $\sigma_\nu\rho J_\nu$.
+*Gains (photons put into the beam):*
 
-Together: $\frac1c\partial_tI_\nu + \hat{\mathbf n}\cdot\nabla I_\nu = \chi_\nu(S_\nu - I_\nu)$, with $\chi_\nu = (\kappa_\nu + \sigma_\nu)\rho$ and $S_\nu = \varepsilon B_\nu + (1-\varepsilon)J_\nu$.
+- **thermal emission** by the hot gas, which in LTE equals the absorption times the Planck function (Kirchhoff's law);
+- **scattering into the beam** of photons that were travelling in other directions.
 
-*Why it is hard.* The losses are local, but the in-scattering term depends on the intensity in **all** directions, so the equation is integro-differential and non-local.
+**Stimulated emission** is proportional to the beam itself, so it is booked together with absorption, as negative absorption. Collecting the terms gives the compact form along a ray,
+$$\frac{dI_\nu}{d\tau_\nu} = S_\nu - I_\nu,$$
+where the source function $S_\nu$ is what the gas "would like" the beam to be.
 
-*Special forms.* Static (light-crossing time much shorter than evolution time): drop $\partial_t$. Along a ray: $dI/d\tau = S - I$. Plane-parallel (layers thin compared with $R$, $\tau$ measured inward): $\mu\,dI/d\tau = I - S$. Spherical: $\mu\,\partial_rI + \frac{1-\mu^2}{r}\partial_\mu I = \chi(S - I)$, where the extra term arises because a straight ray changes its angle to the local radius.
+*Why it is hard.* The losses depend only on the beam itself, but scattering *into* the beam depends on the light arriving from **all** other directions, which in turn depends on the whole medium. The equation is therefore integro-differential and non-local: you cannot solve for one ray without knowing all the others.
+
+*One assumption per form.* **Static:** light crosses the region much faster than it changes, so the time derivative is dropped. **Plane-parallel:** the atmosphere is thin compared with the star's radius, so only depth and the angle to the vertical matter. **Spherical:** for extended atmospheres and winds, an extra term appears because a straight ray changes its angle to the local radius as it travels. Knowing which assumption was made tells you when a formula may be used.
 
 **C7.** *Formal solution.* Multiply $dI/d\tau + I = S$ by $e^\tau$: $d(Ie^\tau)/d\tau = Se^\tau$. Integrating,
 $$I(\tau) = I(0)e^{-\tau} + \int_0^\tau S(t)\,e^{-(\tau - t)}\,dt:$$
@@ -389,26 +389,24 @@ $$I(0,\mu) = a + b\mu = S(\tau = \mu),\qquad F(0) = 2\pi\int_0^1(a + b\mu)\mu\,d
 
 *Interpretation.* The temperature rises inward by about 1100 K per unit optical depth. This proves observationally that the Sun is not isothermal, and it explains why the solar spectrum shows absorption lines.
 
-**C9.** *Moments.* Averaging $\mu\,dI_\nu/d\tau_\nu = I_\nu - S_\nu$ over $\mu$ with weights 1 and $\mu$ gives
-$$\frac{dH_\nu}{d\tau_\nu} = J_\nu - S_\nu,\qquad \frac{dK_\nu}{d\tau_\nu} = H_\nu.$$
-*Closure problem.* Each equation introduces a higher moment ($J\to H\to K\to\dots$), so the chain must be closed by an extra assumption.
+**C9.** *The moments.* Instead of following the intensity in every direction, we use three averages: $J$, the mean intensity (how strongly a point is lit from all sides); $H$, the flux (the net flow of energy); and $K$, which measures momentum flow, i.e. radiation pressure.
 
-*Radiative equilibrium.* If radiation carries all the energy, the flux is constant and $\int\kappa_\nu(J_\nu - B_\nu)\,d\nu = 0$: energy absorbed equals energy emitted. Coherent scattering drops out. This condition fixes $T(\tau)$.
+*The closure problem.* Averaging the transfer equation gives one equation linking $H$ to $J$, and another linking $K$ to $H$. Every new equation brings in a higher moment, so the chain never ends by itself. Something extra must close it.
 
-*Eddington approximation.* Assume $K = J/3$ everywhere, which is exact for an isotropic field or one linear in $\mu$, and so good at depth. At the surface, assuming isotropic outgoing light gives $J(0) = 2H(0)$. Then $\frac13\,d^2J/d\tau^2 = J - S$.
+*The Eddington approximation.* Eddington assumed $K = J/3$ everywhere. This is exact when the light is isotropic, or only slightly anisotropic, as deep inside a star, so it works well at depth. At the surface he added the condition $J(0) = 2H(0)$, obtained by assuming the outgoing light is the same in all outward directions. The result is typically accurate to a few per cent.
 
-*Diffusion.* Deep inside, $I\approx B + \mu\,dB/d\tau$, so $F_\nu = \frac{4\pi}{3}dB_\nu/d\tau_\nu = -\frac{4\pi}{3\alpha_\nu}\frac{\partial B_\nu}{\partial T}\frac{dT}{dz}$. Summing over frequency adds the "conductances" $1/\alpha_\nu$, like resistors in parallel:
-$$\frac{1}{\kappa_R} = \frac{\int\kappa_\nu^{-1}\,\partial B_\nu/\partial T\,d\nu}{\int\partial B_\nu/\partial T\,d\nu},\qquad F = -\frac{16\sigma T^3}{3\kappa_R\rho}\frac{dT}{dz}.$$
-It is a harmonic mean, so the flux leaks through the most transparent frequencies.
+*Radiative equilibrium.* If radiation carries all the energy, each layer must emit exactly what it absorbs, $\int\kappa_\nu J_\nu\,d\nu = \int\kappa_\nu B_\nu\,d\nu$, and the flux is constant with depth. Scattering drops out, because it moves energy without destroying it. This condition **determines the temperature structure** $T(\tau)$ of the atmosphere.
 
-*Which mean for what (Mihalas §3-2).* Rosseland: the flux at depth (diffusion, stellar interiors), but wrong near the surface. Flux-weighted: the radiation pressure and radiation force, as needed in hot-star models. Planck: the total thermal emission, computable without solving the transfer equation, and relevant to energy balance near the surface. No single mean turns a non-gray problem into a gray one.
+*Diffusion in the interior.* Deep inside a star, a photon travels only a tiny distance before it is absorbed, and the temperature changes very little over that distance. The light is almost perfectly isotropic, with a tiny excess outward proportional to the temperature gradient. Energy therefore leaks outward like heat through a wall: $F\propto -\frac{1}{\kappa_R}\frac{dT}{dz}$.
 
-**C10.** *Physics.* Near the surface photons escape and none come back from space, so $J < B$. Scattering ties $S$ to $J$, so $S < B$ as well, even though the gas is isothermal. A photon is destroyed with probability $\varepsilon$ per interaction, so it survives about $1/\varepsilon$ scatterings and random-walks $\sim1/\sqrt\varepsilon$ optical depths. Within that depth of the surface the radiation "feels" the open boundary.
+*Why the Rosseland mean is harmonic.* Energy flows through all frequencies at once, like current through resistors in parallel. The frequencies where the opacity is **low** let most of the energy through, so one averages the "conductances" $1/\kappa_\nu$: a harmonic mean, dominated by the most transparent windows.
 
-*Exact results.* $S(0) = \sqrt\varepsilon\,B$, and $S\to B$ only below the thermalization depth $\tau_{\mathrm{th}}\sim1/\sqrt\varepsilon$. For $\varepsilon = 10^{-4}$: $S(0) = 0.01\,B$ and $\tau_{\mathrm{th}}\sim100$.
+*Which mean for what (Mihalas §3-2).* **Rosseland:** the flux at depth, for stellar interiors, but wrong near the surface. **Flux-weighted:** the radiation pressure and radiation force, as needed in hot-star models. **Planck:** the total thermal emission, useful for energy balance near the surface. No single mean turns a real (non-gray) problem into a gray one.
 
-*Eddington solution.* $\frac13J'' = \varepsilon(J - B)$ gives $J = B + Ce^{-\sqrt{3\varepsilon}\,\tau}$. The boundary condition $J(0) = \frac23J'(0)$ gives $C = -B/(1 + 2\sqrt{\varepsilon/3})$, so
-$$J(\tau) = B\Big[1 - \frac{e^{-\sqrt{3\varepsilon}\,\tau}}{1 + 2\sqrt{\varepsilon/3}}\Big],\qquad S(0)\approx\frac{2}{\sqrt3}\sqrt\varepsilon\,B = 1.15\sqrt\varepsilon\,B,$$
-close to the exact $\sqrt\varepsilon\,B$.
+**C10.** *Why $S < B$ near the surface.* Near the surface photons escape into space and none come back, so the mean intensity $J$ is lower than $B$. With scattering, the source function is tied to $J$, so $S$ falls below $B$ as well, even though the temperature (and hence $B$) is the same everywhere. Deep down, photons are destroyed and recreated thermally before they can escape, and there $S = B$.
 
-*Why $\Lambda$-iteration fails.* The scheme $S^{(n+1)} = \varepsilon B + (1-\varepsilon)\Lambda[S^{(n)}]$ couples points only over $\Delta\tau\sim1$ per step, and the error shrinks only by a factor $(1-\varepsilon)$ each time. For $\varepsilon = 0.01$, starting from $S = B$, the surface error is still 94 % after 10 iterations and 16 % after 50, and falls below 1 % only after about 200. Tiny changes per step can hide large remaining errors. The remedies are direct solution (Feautrier, or matrix inversion as in `scripts/lte_solvers.py`) and accelerated $\Lambda$-iteration (ALI).
+*How deep the surface "reaches".* A photon is destroyed with probability $\varepsilon$ at each interaction, so it survives about $1/\varepsilon$ scatterings. In that many random steps it wanders about $1/\sqrt\varepsilon$ optical depths. Within this **thermalization depth**, $\tau_{\mathrm{th}}\sim1/\sqrt\varepsilon$, the light "feels" the open boundary.
+
+*Surface value.* The exact result is $S(0) = \sqrt\varepsilon\,B$ (the Eddington approximation gives about $1.15\sqrt\varepsilon\,B$). For a strong resonance line with $\varepsilon = 10^{-4}$: $S(0) = 0.01\,B$, and thermalization occurs only near $\tau\sim100$. An LTE model ($S = B$) would make the line core 100 times too bright.
+
+*Why $\Lambda$-iteration is slow.* The obvious method repeatedly computes $J$ from the current $S$ and then updates $S$. Each step passes information only about one optical depth, and shrinks the error only by a factor $(1-\varepsilon)$. For $\varepsilon = 0.01$, starting from $S = B$, the surface error is still 94 % after 10 steps and 16 % after 50, and falls below 1 % only after about 200. Worse, the changes per step are tiny, so the iteration can *look* converged while still being wrong. Modern codes solve the equations directly (Feautrier, matrix inversion) or use accelerated $\Lambda$-iteration (ALI).

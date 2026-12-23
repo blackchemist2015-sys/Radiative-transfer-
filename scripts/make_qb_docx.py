@@ -58,6 +58,8 @@ def answer_div(body):
 
 def wordify(md):
     """Small rewrites so every formula converts to a complete Word equation."""
+    # pandoc's TeX reader rejects the old "{\rm eff}" style; use \mathrm
+    md = re.sub(r"\{\\rm ([^{}]*)\}", r"{\\mathrm{\1}}", md)
     # units and formulas such as "K$^{-1}$", "sr$^{-1}$", "H$_2$O": give the script a base
     md = re.sub(r"([A-Za-z]+)\$([_^])(\{[^${}]*\}|\d)\$", r"$\\mathrm{\1}\2\3$", md)
     # an operator just before a blank ("$d\tau_\nu =$ ___") would leave an empty operand
