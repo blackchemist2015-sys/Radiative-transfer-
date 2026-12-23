@@ -1,11 +1,11 @@
 """
-Build a Word version of the RT1-RT4 question bank with each answer placed
-directly below its question.
+Build the Word versions of the RT1-RT4 question bank.
 
     python3 scripts/make_qb_docx.py
 
 Reads  courses/radiative-transfer/QB_RT1-RT4_question_bank.md
-Writes RT1-RT4_Question_Bank.docx
+Writes RT1-RT4_Question_Bank.docx          teacher copy: each answer directly below its question
+       RT1-RT4_Question_Bank_Student.docx  student copy: questions only, with answer spaces
 
 The LaTeX math ($...$, $$...$$) is converted by pandoc into native Word
 equations, so every formula stays editable in Word's equation editor.
@@ -21,6 +21,8 @@ import zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "courses", "radiative-transfer", "QB_RT1-RT4_question_bank.md")
 OUT = os.path.join(ROOT, "RT1-RT4_Question_Bank.docx")
+OUT_STUDENT = os.path.join(ROOT, "RT1-RT4_Question_Bank_Student.docx")
+BLANK = "\\_" * 12
 
 ANSWER_STYLE = (
     '<w:style w:type="paragraph" w:customStyle="1" w:styleId="Answer">'
@@ -96,6 +98,29 @@ def merge(md):
     return "\n\n".join(out) + "\n"
 
 
+def student(md):
+    """The question paper alone, with a name line and answer spaces."""
+    paper = md.split("\n# Answer Key and Model Answers\n")[0]
+    paper = paper.replace("The answer key and model answers follow the question paper.",
+                          "Write your answers in the spaces provided; write the essays on separate answer sheets.")
+    title, rest = paper.split("\n", 1)
+    name_line = f"**Name:** {BLANK}{BLANK}    **Student ID:** {BLANK}    **Date:** {BLANK}"
+    out, in_mcq = [title, name_line], False
+    for block in split_blocks(rest):
+        if in_mcq and not block.startswith("- **"):
+            in_mcq = False
+        out.append(block)
+        if re.match(r"\*\*A\d+\.\*\*", block):
+            in_mcq = True
+        elif in_mcq and block.startswith("- **"):
+            out.append(f"**Answer:** {BLANK}")      # under the options list
+            in_mcq = False
+        elif block.startswith("## Part C"):
+            out.append("*Answer any four questions on separate answer sheets. "
+                       "Show your derivations and give numerical answers with units.*")
+    return "\n\n".join(out) + "\n"
+
+
 def reference_docx(path):
     raw = path + ".raw"
     subprocess.run(["pandoc", "-o", raw, "--print-default-data-file", "reference.docx"], check=True)
@@ -115,16 +140,17 @@ def reference_docx(path):
 
 
 def main():
-    md = wordify(merge(open(SRC, encoding="utf-8").read()))
+    src = open(SRC, encoding="utf-8").read()
     with tempfile.TemporaryDirectory() as tmp:
-        merged = os.path.join(tmp, "qb.md")
         ref = os.path.join(tmp, "reference.docx")
-        with open(merged, "w", encoding="utf-8") as f:
-            f.write(md)
         reference_docx(ref)
-        subprocess.run(["pandoc", merged, "--from", "markdown+tex_math_dollars+pipe_tables",
-                        "--to", "docx", "--reference-doc", ref, "-o", OUT], check=True)
-    print("wrote", OUT)
+        for md, out in ((merge(src), OUT), (student(src), OUT_STUDENT)):
+            md_path = os.path.join(tmp, "qb.md")
+            with open(md_path, "w", encoding="utf-8") as f:
+                f.write(wordify(md))
+            subprocess.run(["pandoc", md_path, "--from", "markdown+tex_math_dollars+pipe_tables",
+                            "--to", "docx", "--reference-doc", ref, "-o", out], check=True)
+            print("wrote", out)
 
 
 if __name__ == "__main__":
