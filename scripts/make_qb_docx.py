@@ -6,6 +6,8 @@ Build the Word versions of the RT1-RT4 question bank.
 Reads  courses/radiative-transfer/QB_RT1-RT4_question_bank.md
 Writes RT1-RT4_Question_Bank.docx          teacher copy: each answer directly below its question
        RT1-RT4_Question_Bank_Student.docx  student copy: questions only, with answer spaces
+Also   courses/radiative-transfer/EXAM_proposed_questions_RT1-RT4.md
+    -> RT1-RT4_Proposed_Exam_Questions.docx  two 25-mark questions with model answers, for the examiner
 
 The LaTeX math ($...$, $$...$$) is converted by pandoc into native Word
 equations, so every formula stays editable in Word's equation editor.
@@ -22,6 +24,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "courses", "radiative-transfer", "QB_RT1-RT4_question_bank.md")
 OUT = os.path.join(ROOT, "RT1-RT4_Question_Bank.docx")
 OUT_STUDENT = os.path.join(ROOT, "RT1-RT4_Question_Bank_Student.docx")
+PROPOSAL_SRC = os.path.join(ROOT, "courses", "radiative-transfer", "EXAM_proposed_questions_RT1-RT4.md")
+PROPOSAL_OUT = os.path.join(ROOT, "RT1-RT4_Proposed_Exam_Questions.docx")
 BLANK = "\\_" * 12
 
 ANSWER_STYLE = (
@@ -146,7 +150,8 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         ref = os.path.join(tmp, "reference.docx")
         reference_docx(ref)
-        for md, out in ((merge(src), OUT), (student(src), OUT_STUDENT)):
+        proposal = open(PROPOSAL_SRC, encoding="utf-8").read()   # already carries its Answer blocks
+        for md, out in ((merge(src), OUT), (student(src), OUT_STUDENT), (proposal, PROPOSAL_OUT)):
             md_path = os.path.join(tmp, "qb.md")
             with open(md_path, "w", encoding="utf-8") as f:
                 f.write(wordify(md))
