@@ -1,0 +1,187 @@
+% Proposed exam questions, Radiative Transfer, Lectures RT1-RT4: plain copy without drawings,
+% in the layout of the "Questions" exercise sheet (Exercise / Solution / Given Data, boxed results).
+% Build:  pdflatex EXAM_proposed_questions_plain.tex   (run twice)
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Proposed Exam Questions --- Radiative Transfer}\\[4pt]
+{\large Lectures RT1--RT4 \quad$\cdot$\quad two questions, 25 marks each}
+\end{center}
+
+% ===========================================================================
+\section*{Question 1: Radiation and Matter \hfill (25 marks)}
+
+\subsection*{Exercise}
+
+Explain how radiation is described and how it interacts with matter: intensity and flux,
+optical depth and source function, the black body (apply Wien's and Stefan--Boltzmann's laws
+to the Sun), and the difference between TE, LTE and non-LTE.
+
+\subsection*{Solution}
+
+\subsubsection*{1. Intensity and Flux \hfill [6 marks]}
+
+The specific intensity $I_\nu$ is the brightness of one beam: energy per unit area, time,
+frequency and solid angle. The flux is the net energy crossing a surface from all directions:
+\[
+  F_\nu = \oint I_\nu \cos\theta \, d\Omega .
+\]
+With distance the flux falls as $1/r^2$, but so does the solid angle of the source, so the
+intensity is constant in empty space:
+\[
+  \boxed{\dfrac{dI_\nu}{ds} = 0}
+\]
+
+\subsubsection*{2. Optical Depth and Source Function \hfill [6 marks]}
+
+The optical depth counts mean free paths, and the source function is the ratio of emission to
+absorption:
+\[
+  d\tau_\nu = \alpha_\nu \, ds, \qquad S_\nu = \frac{j_\nu}{\alpha_\nu}.
+\]
+A thin medium ($\tau\ll1$) lets the background through; a thick one ($\tau\gg1$) hides it.
+Along a beam,
+\[
+  \boxed{\dfrac{dI_\nu}{d\tau_\nu} = S_\nu - I_\nu}
+\]
+so the beam relaxes toward the source function, and a thick medium shows its own
+source function, $I_\nu \to S_\nu$.
+
+\subsubsection*{3. The Black Body and the Sun \hfill [7 marks]}
+
+A black body absorbs everything, and its spectrum, the Planck function $B_\nu(T)$, depends only
+on temperature.
+
+\paragraph{Given Data} ($b$ is the Wien constant)
+\begin{align*}
+  T_\odot &= 5772\ \mathrm{K}\\
+  b &= 2.90\times10^{-3}\ \mathrm{m\,K}\\
+  \sigma &= 5.67\times10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}
+\end{align*}
+
+Wien's displacement law:
+\[
+  \lambda_{\max} = \frac{b}{T_\odot} = \frac{2.90\times10^{-3}}{5772}
+  \qquad\Rightarrow\qquad
+  \boxed{\lambda_{\max} = 5.0\times10^{-7}\ \mathrm{m} = 500\ \mathrm{nm}}
+\]
+Stefan--Boltzmann law:
+\[
+  F = \sigma T_\odot^4 = (5.67\times10^{-8})(5772)^4
+  \qquad\Rightarrow\qquad
+  \boxed{F = 6.3\times10^{7}\ \mathrm{W\,m^{-2}}}
+\]
+A star twice as hot emits $2^4 = 16$ times more power per square metre.
+
+\subsubsection*{4. TE, LTE and Non-LTE \hfill [6 marks]}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{TE:} matter and light share one temperature, $I_\nu = B_\nu$ (the solar core).
+\item \textbf{LTE:} collisions keep only the matter at the local temperature, so
+      $S_\nu = B_\nu(T)$, but the escaping light has $I_\nu \neq B_\nu$ (the solar photosphere).
+\item \textbf{Non-LTE:} the radiation sets the level populations, $S_\nu \neq B_\nu$
+      (strong line cores, nebulae).
+\end{itemize}
+\[
+  \boxed{\text{LTE: } S_\nu = B_\nu(T) \ \text{ but } \ I_\nu \neq B_\nu}
+\]
+
+% ===========================================================================
+\newpage
+\section*{Question 2: Photon Diffusion Time Inside the Sun \hfill (25 marks)}
+
+\subsection*{Exercise}
+
+Energy is generated at the center of the Sun by reactions in which hydrogen nuclei fuse
+together to form helium. Calculate the time it takes for a photon created at the center
+of the Sun to make its way to the photosphere and escape into space.
+
+Assume that the average mean free path of a photon everywhere in the Sun is the
+same as the mean free path in the photosphere.
+
+\begin{enumerate}
+\item What is the mean free path for a photon in the photosphere?
+\item How many steps would it take for a photon to move from the center of the Sun to
+      its outer layers?
+\item How much time would the journey require?
+\end{enumerate}
+
+\subsection*{Solution}
+
+A photon travels through the Sun in a random walk due to repeated interactions with
+the solar plasma. Therefore, its net displacement is approximately:
+\[
+  R_\odot = \ell\sqrt{N}
+\]
+where $R_\odot$ is the solar radius, $\ell$ is the mean free path, and $N$ is the number of steps.
+The total travel time is:
+\[
+  t = N\,\frac{\ell}{c}
+\]
+
+\paragraph{Given Data}
+\begin{align*}
+  R_\odot &= 6.96\times10^{8}\ \mathrm{m}\\
+  c &= 3.00\times10^{8}\ \mathrm{m/s}\\
+  \ell_{\mathrm{ph}} &= 100\ \mathrm{km}
+\end{align*}
+
+\subsubsection*{1. Mean Free Path in the Photosphere \hfill [5 marks]}
+
+The mean free path is given as:
+\[
+  \ell_{\mathrm{ph}} = 100\ \mathrm{km}
+\]
+Converting into SI units:
+\[
+  \boxed{\ell_{\mathrm{ph}} = 1.0\times10^{5}\ \mathrm{m}}
+\]
+
+\subsubsection*{2. Number of Steps Required \hfill [10 marks]}
+
+Using the random-walk equation:
+\[
+  R_\odot = \ell_{\mathrm{ph}}\sqrt{N}
+\]
+Rearranging:
+\[
+  N = \left(\frac{R_\odot}{\ell_{\mathrm{ph}}}\right)^{2}
+\]
+Substituting:
+\[
+  N = \left(\frac{6.96\times10^{8}}{1.0\times10^{5}}\right)^{2} = \left(6.96\times10^{3}\right)^{2}
+\]
+\[
+  \boxed{N = 4.84\times10^{7}\ \text{steps}}
+\]
+
+\subsubsection*{3. Total Travel Time \hfill [10 marks]}
+
+The time required for the journey is:
+\[
+  t = N\,\frac{\ell_{\mathrm{ph}}}{c}
+\]
+Substituting:
+\[
+  t = \left(4.84\times10^{7}\right)\left(\frac{1.0\times10^{5}}{3.00\times10^{8}}\right)
+    = \left(4.84\times10^{7}\right)\left(3.33\times10^{-4}\right)
+    = 1.61\times10^{4}\ \mathrm{s}
+\]
+Converting into hours:
+\[
+  t = \frac{1.61\times10^{4}}{3600}
+  \qquad\Rightarrow\qquad
+  \boxed{t \approx 4.5\ \text{hours}}
+\]
+For comparison, a photon flying straight out would need only $R_\odot/c = 2.3\ \mathrm{s}$.
+
+\emph{Comment:} deep inside the Sun the mean free path is about $1\ \mathrm{cm}$, not $100\ \mathrm{km}$;
+since $t = R_\odot^2/(\ell c)$, the real escape time is thousands of years.
+
+\end{document}

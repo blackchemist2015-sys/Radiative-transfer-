@@ -8,6 +8,8 @@ Writes RT1-RT4_Question_Bank.docx          teacher copy: each answer directly be
        RT1-RT4_Question_Bank_Student.docx  student copy: questions only, with answer spaces
 Also   courses/radiative-transfer/EXAM_proposed_questions_RT1-RT4.md
     -> RT1-RT4_Proposed_Exam_Questions.docx  two 25-mark questions with model answers, for the examiner
+       courses/radiative-transfer/EXAM_proposed_questions_plain.tex
+    -> RT1-RT4_Proposed_Exam_Questions_plain.docx  the same, plain layout without drawings
 
 The LaTeX math ($...$, $$...$$) is converted by pandoc into native Word
 equations, so every formula stays editable in Word's equation editor.
@@ -26,6 +28,8 @@ OUT = os.path.join(ROOT, "RT1-RT4_Question_Bank.docx")
 OUT_STUDENT = os.path.join(ROOT, "RT1-RT4_Question_Bank_Student.docx")
 PROPOSAL_SRC = os.path.join(ROOT, "courses", "radiative-transfer", "EXAM_proposed_questions_RT1-RT4.md")
 PROPOSAL_OUT = os.path.join(ROOT, "RT1-RT4_Proposed_Exam_Questions.docx")
+PLAIN_SRC = os.path.join(ROOT, "courses", "radiative-transfer", "EXAM_proposed_questions_plain.tex")
+PLAIN_OUT = os.path.join(ROOT, "RT1-RT4_Proposed_Exam_Questions_plain.docx")
 BLANK = "\\_" * 12
 
 ANSWER_STYLE = (
@@ -127,6 +131,16 @@ def student(md):
     return "\n\n".join(out) + "\n"
 
 
+def plain_tex_for_word(tex):
+    """Rewrite LaTeX layout that pandoc's Word writer drops or garbles."""
+    tex = tex.replace("\\hfill ", " ")                       # keeps "[6 marks]" in headings
+    def one_per_line(m):                                       # align* -> one equation per line
+        rows = [r.strip() for r in m.group(1).split("\\\\") if r.strip()]
+        return "\n".join("\\[ " + r.replace("&", "") + " \\]" for r in rows)
+    tex = re.sub(r"\\begin\{align\*\}(.*?)\\end\{align\*\}", one_per_line, tex, flags=re.S)
+    return re.sub(r"\{\\rm ([^{}]*)\}", r"{\\mathrm{\1}}", tex)
+
+
 def reference_docx(path):
     raw = path + ".raw"
     subprocess.run(["pandoc", "-o", raw, "--print-default-data-file", "reference.docx"], check=True)
@@ -159,6 +173,11 @@ def main():
                             "--to", "docx", "--reference-doc", ref, "-o", out,
                             "--resource-path", os.path.dirname(SRC)], check=True)   # finds ../../figures
             print("wrote", out)
+        tex_path = os.path.join(tmp, "plain.tex")
+        with open(tex_path, "w", encoding="utf-8") as f:
+            f.write(plain_tex_for_word(open(PLAIN_SRC, encoding="utf-8").read()))
+        subprocess.run(["pandoc", tex_path, "--to", "docx", "--reference-doc", ref, "-o", PLAIN_OUT], check=True)
+        print("wrote", PLAIN_OUT)
 
 
 if __name__ == "__main__":
