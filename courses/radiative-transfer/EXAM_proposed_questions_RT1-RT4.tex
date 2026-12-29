@@ -8,6 +8,7 @@
 \usepackage{enumitem}
 \usepackage[most]{tcolorbox}
 \usepackage{xcolor}
+\usepackage{graphicx}
 
 \definecolor{qblue}{HTML}{1F5FA8}
 \definecolor{agreen}{HTML}{2E8B57}
@@ -44,6 +45,7 @@ solid angle of the source, so the intensity is constant in empty space:
 \[
   \frac{dI_\nu}{ds} = 0 .
 \]
+\par\smallskip{\centering\includegraphics[width=0.97\linewidth]{../../figures/EX1_intensity_flux.png}\par}
 
 \step{Optical depth and source function}{6}
 The optical depth counts mean free paths, $d\tau_\nu = \alpha_\nu\,ds$: a thin medium
@@ -53,6 +55,7 @@ $S_\nu = j_\nu/\alpha_\nu$ is the brightness the gas imposes on a beam, because
   \frac{dI_\nu}{d\tau_\nu} = S_\nu - I_\nu ,
 \]
 so a thick medium shows its own source function, $I_\nu\to S_\nu$.
+\par\smallskip{\centering\includegraphics[width=0.97\linewidth]{../../figures/EX2_optical_depth.png}\par}
 
 \step{The black body and the Sun}{7}
 A black body absorbs everything, and its spectrum, the Planck function $B_\nu(T)$, depends only
@@ -63,6 +66,7 @@ on temperature. Wien's law and the Stefan--Boltzmann law give, for the Sun,
   F = \sigma T^4 = 6.3\times10^{7}\ \mathrm{W\,m^{-2}} ,
 \]
 and a star twice as hot emits $2^4 = 16$ times more power per square metre.
+\par\smallskip{\centering\includegraphics[width=0.97\linewidth]{../../figures/EX3_blackbody.png}\par}
 
 \step{TE, LTE and non-LTE}{6}
 \textbf{TE:} matter and light share one temperature, $I_\nu = B_\nu$ (the solar core).
@@ -70,6 +74,8 @@ and a star twice as hot emits $2^4 = 16$ times more power per square metre.
 but the escaping light has $I_\nu\neq B_\nu$ (the solar photosphere).
 \textbf{Non-LTE:} the radiation sets the level populations, $S_\nu\neq B_\nu$
 (strong line cores, nebulae).
+\par\smallskip{\centering\includegraphics[width=0.97\linewidth]{../../figures/EX4_te_lte_nlte.png}\par}
+
 \end{enumerate}
 \end{answer}
 
@@ -91,6 +97,7 @@ and gained by thermal emission and scattering in:
 \]
 The intensity relaxes to $S_\nu$ over about one optical depth. Scattering in brings light from
 all directions, so no ray can be solved alone, and the equation is hard to solve.
+\par\smallskip{\centering\includegraphics[width=0.97\linewidth]{../../figures/EX5_rte_bookkeeping.png}\par}
 
 \step{The slab solution and Kirchhoff's laws}{6}
 For a uniform slab with background $I_0$,
@@ -102,6 +109,7 @@ For a uniform slab with background $I_0$,
 Hence Kirchhoff's laws: an opaque hot body gives a continuum; thin gas on a dark sky
 ($I_0 = 0$) gives emission lines; gas in front of a brighter background ($I_0>S$) gives
 absorption lines.
+\par\smallskip{\centering\includegraphics[width=0.97\linewidth]{../../figures/EX6_kirchhoff.png}\par}
 
 \step{Absorption lines and the two-layer star}{7}
 Stars show absorption lines because their temperature falls outward: at line frequencies we
@@ -112,6 +120,7 @@ see higher, cooler gas. For a $6500\ \mathrm{K}$ base under a $4500\ \mathrm{K}$
   \quad\Rightarrow\quad \text{H}\alpha \text{ is } 67\,\% \text{ deep}.
 \]
 If the top were hotter, as in a chromosphere, the lines would appear in emission.
+\par\smallskip{\centering\includegraphics[width=0.97\linewidth]{../../figures/EX7_two_layer_star.png}\par}
 
 \step{Eddington--Barbier and limb darkening}{6}
 \[
@@ -120,6 +129,7 @@ If the top were hotter, as in a chromosphere, the lines would appear in emission
 Near the limb ($\mu\to0$) we see higher, cooler layers, so the limb is darker. The solar limb
 darkening at $500\ \mathrm{nm}$ shows $T$ rising from about $5150\ \mathrm{K}$ at the surface to
 $6300\ \mathrm{K}$ at $\tau = 1$: the Sun is not isothermal.
+\par\smallskip{\centering\includegraphics[width=0.97\linewidth]{../../figures/EX8_limb_darkening.png}\par}
 
 \end{enumerate}
 \end{answer}

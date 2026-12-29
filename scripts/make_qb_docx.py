@@ -156,7 +156,8 @@ def main():
             with open(md_path, "w", encoding="utf-8") as f:
                 f.write(wordify(md))
             subprocess.run(["pandoc", md_path, "--from", "markdown+tex_math_dollars+pipe_tables",
-                            "--to", "docx", "--reference-doc", ref, "-o", out], check=True)
+                            "--to", "docx", "--reference-doc", ref, "-o", out,
+                            "--resource-path", os.path.dirname(SRC)], check=True)   # finds ../../figures
             print("wrote", out)
 
 
