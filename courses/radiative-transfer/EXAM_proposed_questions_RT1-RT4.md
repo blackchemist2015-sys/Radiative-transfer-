@@ -1,72 +1,48 @@
 # Proposed Exam Questions — Radiative Transfer, Lectures RT1–RT4
 
-> Two questions, 25 marks each (half of a 100-mark paper); five parts of 5 marks. A short model answer follows each part, with the marks in brackets. About 60 minutes.
-> **Given:** $\sigma = 5.67\times10^{-8}$ W m$^{-2}$ K$^{-4}$, $L_\odot = 3.83\times10^{26}$ W, $R_\odot = 6.96\times10^8$ m, 1 AU $= 1.50\times10^{11}$ m, Wien constant $2.90\times10^{-3}$ m K.
+> Two long questions, 25 marks each (half of a 100-mark paper), about 30 minutes each. A model answer and a short marking guide follow each question.
+> **Given:** $\sigma = 5.67\times10^{-8}$ W m$^{-2}$ K$^{-4}$; Wien constant $2.90\times10^{-3}$ m K; the Sun's effective temperature is 5772 K.
 
 ---
 
-## Question 1 — Radiation, black bodies and matter (RT1–RT2, 25 marks)
+## Question 1 (25 marks)
 
-**(a)** Why does the Sun's intensity stay the same with distance while its flux falls as $1/r^2$? Find the Sun's $T_{\rm eff}$ and the solar constant.
-
-::: {custom-style="Answer"}
-Intensity is the brightness per steradian; flux and the Sun's solid angle both fall as $1/r^2$, so their ratio stays fixed [2]. $F_\odot = L_\odot/4\pi R_\odot^2 = 6.3\times10^7$ W m$^{-2}$, so $T_{\rm eff} = (F_\odot/\sigma)^{1/4} = 5770$ K [2]; $F_\oplus = F_\odot(R_\odot/{\rm AU})^2 = 1360$ W m$^{-2}$ [1].
-:::
-
-**(b)** Define optical depth and source function. What do we see through a thin ($\tau\ll1$) and a thick ($\tau\gg1$) cloud?
+Explain how astronomers describe radiation and how radiation interacts with matter. Your answer should explain the difference between specific intensity and flux and why the intensity of a source does not change with distance in empty space; the meaning of optical depth and the source function; the black-body spectrum, with Wien's and Stefan–Boltzmann's laws applied to the Sun; the processes of absorption, spontaneous emission and stimulated emission, and how a maser arises; and the difference between thermodynamic equilibrium (TE), local thermodynamic equilibrium (LTE) and non-LTE.
 
 ::: {custom-style="Answer"}
-$d\tau_\nu = \alpha_\nu ds$ counts mean free paths; $S_\nu = j_\nu/\alpha_\nu$ is the brightness the gas imposes on a beam [2]. Thin: the background shows through and the cloud adds only $\approx\tau S$ [1.5]. Thick: the background is hidden and we see $I\to S$ [1.5].
-:::
+**Model answer.** Radiative transfer is the bookkeeping of photons along a beam: matter removes photons from it and adds photons to it, and the spectrum we observe is the result.
 
-**(c)** What is a black body? Where does the Sun's spectrum peak, and how much more power does a star twice as hot emit per m$^2$?
+The basic quantity is the **specific intensity** $I_\nu$, the energy carried by light of one frequency in one direction per unit area, time, frequency and solid angle; it is the brightness of a single beam, what one camera pixel measures. The **flux** $F_\nu$ is the net energy crossing a surface, adding the intensity from all directions weighted by $\cos\theta$. When we move away from a star, the energy reaching each square metre falls as $1/r^2$, but the star's disk also covers a solid angle that falls as $1/r^2$. The brightness per steradian, the intensity, therefore stays constant in empty space: the star looks smaller, not dimmer per patch, while its flux falls as $1/r^2$. Light that is the same in all directions carries no net flux; a star shines because its light is slightly anisotropic, with a little more going out than coming in.
 
-::: {custom-style="Answer"}
-A perfect absorber, hence a perfect emitter, whose spectrum depends only on $T$ [1]. Wien: $\lambda_{\max} = 2.90\times10^{-3}/5770 = 500$ nm [2]. Stefan–Boltzmann: $F = \sigma T^4$, so $2^4 = 16$ times more [2].
-:::
+Inside matter we measure distance in mean free paths, the **optical depth** $d\tau_\nu = \alpha_\nu ds$. Through a thin medium ($\tau\ll1$) we see the background, and the gas adds only a faint glow; a thick medium ($\tau\gg1$) hides the background, and we see only about one optical depth into it. The **source function** $S_\nu = j_\nu/\alpha_\nu$ is the brightness the gas tends to impose on any beam: along a ray $dI_\nu/d\tau_\nu = S_\nu - I_\nu$, so a beam brighter than $S$ fades and a fainter one brightens, and a thick medium shows its own source function.
 
-**(d)** Name the three radiative processes of an atom. Why is stimulated emission "negative absorption", and how does it make a maser?
+A **black body** absorbs everything that falls on it and is therefore the best possible emitter; its spectrum, the Planck function, depends only on temperature. The curve rises because the number of photon modes grows with frequency, and falls because each photon costs $h\nu$, which the thermal energy $kT$ can rarely pay. **Wien's law**, $\lambda_{\max}T = 2.90\times10^{-3}$ m K, makes colour a thermometer: for the Sun $\lambda_{\max} = 2.90\times10^{-3}/5772 = 500$ nm, in the green–blue. The **Stefan–Boltzmann law**, $F = \sigma T^4$, gives the Sun a surface flux of $5.67\times10^{-8}\times5772^4 = 6.3\times10^7$ W m$^{-2}$; a star twice as hot emits 16 times more per square metre.
 
-::: {custom-style="Answer"}
-Absorption, spontaneous emission, stimulated emission [1.5]. Stimulated emission grows with the light present but adds photons, so it is subtracted from absorption [1.5]. With more atoms in the upper level (population inversion) net absorption turns negative and the beam is amplified: a maser [2].
-:::
+Matter exchanges light with radiation in three ways. In **absorption** a photon lifts an atom to a higher level; in **spontaneous emission** an excited atom decays by itself, emitting in a random direction; in **stimulated emission** a passing photon makes an excited atom emit an identical twin. Einstein's relations link the three rates; they are properties of the atom, so they hold everywhere. Because stimulated emission is proportional to the light already present but adds photons, it is counted as **negative absorption**. If more atoms sit in the upper level than in the lower one (a population inversion), the net absorption becomes negative and the beam is amplified: a **maser**, such as the OH and H$_2$O masers of star-forming regions. Stimulated emission matters most where $h\nu\lesssim kT$: it cancels 99.93 % of the 21-cm absorption at 100 K, but changes H$\alpha$ in the Sun by only 2 %.
 
-**(e)** Define TE, LTE and non-LTE, with one example each. Why is "in LTE, $I_\nu = B_\nu$" wrong?
+Finally, the state of the gas. In **TE** matter and radiation share one temperature and $I_\nu = B_\nu$ everywhere, as in a closed oven or deep inside the Sun. In **LTE** frequent collisions keep the *matter* at the local temperature, so Kirchhoff's law gives $S_\nu = B_\nu(T)$, while the *light* streams freely and escapes, so $I_\nu\ne B_\nu$; this describes the continuum of the solar photosphere. In **non-LTE** collisions are too rare, and the radiation itself sets the atomic populations, so $S_\nu\ne B_\nu$, as in the cores of strong lines, chromospheres and nebulae. The common statement "in LTE, $I = B$" is therefore wrong: at the surface no light comes in from space, yet $B\ne0$.
 
-::: {custom-style="Answer"}
-TE: one temperature for matter and light, $I = B$ (stellar core). LTE: collisions keep matter at the local $T$, so $S = B$ (solar photosphere). NLTE: radiation sets the populations, $S\ne B$ (strong line cores, nebulae) [3]. LTE concerns matter only: light escapes, and at the surface no light comes in, so $I\ne B$ [2].
+**Marking guide:** intensity and flux, with the distance argument (5); optical depth and source function, thin and thick (5); black body with Wien and Stefan–Boltzmann applied to the Sun (5); the three processes, negative absorption and masers (5); TE, LTE and non-LTE with the correction of "$I = B$" (5).
 :::
 
 ---
 
-## Question 2 — The transfer equation and stellar atmospheres (RT3–RT4, 25 marks)
+## Question 2 (25 marks)
 
-**(a)** Write the transfer equation along a ray, name its gains and losses, and say why scattering makes it hard to solve.
-
-::: {custom-style="Answer"}
-$dI_\nu/d\tau_\nu = S_\nu - I_\nu$: the beam relaxes toward $S$ [1.5]. Losses: absorption, scattering out; gains: thermal emission, scattering in [2]. Scattering in depends on light from all directions, so no ray can be solved alone [1.5].
-:::
-
-**(b)** For a uniform slab, $I = I_0e^{-\tau} + S(1-e^{-\tau})$. Use it to explain Kirchhoff's three laws of spectroscopy.
+Explain how the radiative transfer equation is built and solved, and how it explains the spectra and structure of stellar atmospheres. Discuss the gains and losses that make up the equation and the difficulty introduced by scattering; the solution for a uniform slab and Kirchhoff's three laws of spectroscopy; why stars show absorption lines and when lines appear in emission; the Eddington–Barbier relation and how limb darkening reveals the temperature structure of the Sun; and why scattering makes the source function fall below the Planck function near a stellar surface.
 
 ::: {custom-style="Answer"}
-Background dimmed by the slab, plus the slab's own light [1]. Hot opaque body: continuum [1]. Thin gas on a dark sky ($I_0 = 0$): $I\approx\tau_\nu S$, emission lines [1.5]. Gas before a brighter background ($I_0 > S$): lines pulled down to $S$, absorption lines [1.5].
-:::
+**Model answer.** The transfer equation is photon bookkeeping: along a beam, the **change = gains − losses**. Photons are lost by true absorption, which heats the gas, and by scattering out of the beam; they are gained by thermal emission of the gas and by scattering into the beam from other directions, while stimulated emission is booked as negative absorption. In terms of optical depth and source function,
+$$\frac{dI_\nu}{d\tau_\nu} = S_\nu - I_\nu ,$$
+so the intensity relaxes toward the source function over about one optical depth. Scattering makes the problem hard, because light scattered into one beam comes from all other directions: no ray can be solved alone, and the equation becomes integro-differential.
 
-**(c)** A thick base at 6500 K lies under a thin layer at 4500 K ($B_C = 0.217\,B_H$). With $\tau = 0.02$ in the continuum and $2.02$ at line centre, find the line depth. What if the layer were hotter?
+For a uniform slab with background intensity $I_0$, the solution is $I = I_0e^{-\tau} + S(1 - e^{-\tau})$: the background dimmed by the slab, plus the slab's own light, each layer dimmed by the gas in front of it. A thin slab changes the background only slightly, $I\approx I_0 + \tau(S - I_0)$; a thick one forgets it, $I\to S$. This explains **Kirchhoff's laws**: a hot opaque body gives a continuous spectrum; a thin hot gas on a dark sky shines only at the frequencies where it is opaque, giving emission lines; and gas in front of a brighter background pulls those frequencies down toward $S$, giving absorption lines. The criterion is the background compared with the source function, not simply "hot" or "cold".
 
-::: {custom-style="Answer"}
-$I = B_He^{-\tau} + B_C(1-e^{-\tau})$ [1]. Continuum $I_c = 0.985\,B_H$; line $I_l = 0.321\,B_H$ [2]; depth $= 1 - I_l/I_c = 0.67$ [1]. A hotter layer (thermal inversion, as in the chromosphere) gives emission lines [1].
-:::
+A star shows **absorption lines** because its temperature falls outward. At line frequencies the gas is more opaque, so we see higher, cooler layers with a smaller $S$. In the MIT two-layer model, a thick base at 6500 K under a thin layer at 4500 K gives an H$\alpha$ line 67 % deep, and no line can be deeper than 78 %, because a saturated line shows the cool layer itself. If the temperature rises outward (a thermal inversion, as in the solar chromosphere), the same lines appear in **emission**.
 
-**(d)** State the Eddington–Barbier relation and explain limb darkening. If $I(\mu)/I(1) = 0.36 + 0.64\mu$, what is $S(0)/S(1)$, and what does it tell us?
+In a plane-parallel atmosphere the **Eddington–Barbier relation**, $I(0,\mu)\approx S(\tau = \mu)$ and $F\approx\pi S(\tau = 2/3)$, says that we see down to about one optical depth along the line of sight; this is why the photosphere lies near $\tau = 2/3$ and $T(2/3)\approx T_{\rm eff}$. At disk centre we look straight down to $\tau\approx1$; near the limb the line of sight is oblique and reaches only $\tau\approx\mu$, higher up, where it is cooler, so the limb looks darker. Limb darkening is therefore a thermometer: the solar law at 500 nm, $I(\mu)/I(1) = 0.36 + 0.64\mu$, gives $S$ and, in LTE, a temperature that rises from about 5150 K at the surface to 6300 K at $\tau = 1$, proof that the Sun is not isothermal.
 
-::: {custom-style="Answer"}
-$I(0,\mu)\approx S(\tau = \mu)$: we see about one optical depth along the line of sight [1.5]. Near the limb we see only to $\tau\approx\mu$, in higher, cooler layers, so the limb is darker [1.5]. $S(0)/S(1) = 0.36$: $S$, hence $T$, rises inward (about 5150 K to 6300 K at 500 nm), so the Sun is not isothermal and shows absorption lines [2].
-:::
+Finally, **scattering** decouples the light from the local temperature. With $S = \varepsilon B + (1-\varepsilon)J$, where $\varepsilon$ is the chance that an interaction destroys the photon, photons near the surface escape and none return, so $J < B$ and therefore $S < B$, even in an isothermal atmosphere. A photon survives about $1/\varepsilon$ scatterings and wanders about $1/\sqrt\varepsilon$ optical depths, so the surface is felt down to the thermalization depth $\tau_{\rm th}\sim1/\sqrt\varepsilon$, and the surface value is $S(0) = \sqrt\varepsilon\,B$. For a strong resonance line with $\varepsilon = 10^{-4}$, $S(0) = 0.01\,B$, so its core is far darker than LTE predicts. This is also why simple $\Lambda$-iteration converges so slowly and modern codes use accelerated methods.
 
-**(e)** An isothermal atmosphere has $S = \varepsilon B + (1-\varepsilon)J$. Why is $S < B$ at the surface? Give $S(0)$ and the thermalization depth for $\varepsilon = 10^{-4}$.
-
-::: {custom-style="Answer"}
-Photons escape and none return, so $J < B$, and scattering ties $S$ to $J$ [2]. $S(0) = \sqrt\varepsilon\,B = 0.01\,B$ [1.5]; $S\to B$ only below $\tau_{\rm th}\sim1/\sqrt\varepsilon = 100$ [1.5].
+**Marking guide:** the equation, its gains and losses and the difficulty of scattering (5); the slab solution and Kirchhoff's laws (5); absorption lines, the two-layer star and emission in an inversion (5); Eddington–Barbier and limb darkening as a thermometer (5); scattering, $\sqrt\varepsilon$ law and thermalization (5).
 :::
