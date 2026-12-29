@@ -29,25 +29,26 @@ Explain how radiation is described and how it interacts with matter: intensity a
 
 ## Question 2 (25 marks)
 
-Explain how the transfer equation is built and solved, and how it explains stellar spectra: gains and losses, the uniform-slab solution and Kirchhoff's laws, why stars show absorption lines, and limb darkening.
+**Photon diffusion time inside the Sun.** Energy is generated at the centre of the Sun by reactions in which hydrogen nuclei fuse to form helium. Calculate the time it takes for a photon created at the centre of the Sun to make its way to the photosphere and escape into space. Assume that the average mean free path of a photon everywhere in the Sun is the same as the mean free path in the photosphere, $\ell_{\rm ph} = 100$ km. Take $R_\odot = 6.96\times10^8$ m and $c = 3.00\times10^8$ m s$^{-1}$.
+
+1. What is the mean free path for a photon in the photosphere?
+2. How many steps would it take for a photon to move from the centre of the Sun to its outer layers?
+3. How much time would the journey require?
 
 ::: {custom-style="Answer"}
 **Solution**
 
-1. **Building the transfer equation [6].** Along a beam, change = gains − losses. Photons are lost by absorption and scattering out, and gained by thermal emission and scattering in: $dI_\nu/d\tau_\nu = S_\nu - I_\nu$. The intensity relaxes to $S_\nu$ over about one optical depth. Scattering in brings light from all directions, so no ray can be solved alone, and the equation is hard to solve.
+A photon travels through the Sun in a **random walk**: it is absorbed and re-emitted (or scattered) in a random direction again and again. After $N$ steps of length $\ell$ its net displacement is only $\ell\sqrt N$, while the total path it has travelled is $N\ell$.
 
-   ![](../../figures/EX5_rte_bookkeeping.png){width=95%}
+1. **Mean free path [5].** The mean free path is the average distance a photon travels between interactions with the solar plasma: $\ell_{\rm ph} = 100\ {\rm km} = 1.0\times10^5$ m.
 
-2. **The slab solution and Kirchhoff's laws [6].** For a uniform slab with background $I_0$, $I = I_0e^{-\tau} + S(1 - e^{-\tau})$: for $\tau\ll1$, $I\approx I_0 + \tau(S - I_0)$; for $\tau\gg1$, $I\to S$. Hence Kirchhoff's laws: an opaque hot body gives a continuum; thin gas on a dark sky ($I_0 = 0$) gives emission lines; gas in front of a brighter background ($I_0 > S$) gives absorption lines.
+   ![](../../figures/EX5_mean_free_path.png){width=95%}
 
-   ![](../../figures/EX6_kirchhoff.png){width=95%}
+2. **Number of steps [10].** To escape, the net displacement must equal the solar radius: $R_\odot = \ell_{\rm ph}\sqrt N$, so $N = (R_\odot/\ell_{\rm ph})^2 = (6.96\times10^8/1.0\times10^5)^2 = (6.96\times10^3)^2 = 4.84\times10^7$ steps.
 
-3. **Absorption lines and the two-layer star [7].** Stars show absorption lines because their temperature falls outward: at line frequencies we see higher, cooler gas. For a 6500 K base under a 4500 K layer ($\tau = 0.02$ in the continuum, 2.02 at line centre), $I_{\rm line}/I_{\rm cont} = 0.321\,B_H/0.985\,B_H = 0.33$, so H$\alpha$ is 67 % deep. If the top were hotter, as in a chromosphere, the lines would appear in emission.
+   ![](../../figures/EX6_random_walk.png){width=95%}
 
-   ![](../../figures/EX7_two_layer_star.png){width=95%}
+3. **Travel time [10].** The photon travels the total path $N\ell_{\rm ph}$ at speed $c$: $t = N\ell_{\rm ph}/c = (4.84\times10^7)(1.0\times10^5/3.00\times10^8) = (4.84\times10^7)(3.33\times10^{-4}) = 1.61\times10^4$ s $\approx$ **4.5 hours**, compared with only $R_\odot/c = 2.3$ s for a straight flight. *Comment:* deep inside the Sun the gas is far denser and the mean free path is about 1 cm, not 100 km; since $t = R_\odot^2/(\ell c)$, the real escape time is thousands of years.
 
-4. **Eddington–Barbier and limb darkening [6].** $I(0,\mu)\approx S(\tau = \mu)$ and $F(0)\approx\pi S(\tau = 2/3)$. Near the limb ($\mu\to0$) we see higher, cooler layers, so the limb is darker. The solar limb darkening at 500 nm shows $T$ rising from about 5150 K at the surface to 6300 K at $\tau = 1$: the Sun is not isothermal.
-
-   ![](../../figures/EX8_limb_darkening.png){width=95%}
-
+   ![](../../figures/EX7_escape_time.png){width=95%}
 :::

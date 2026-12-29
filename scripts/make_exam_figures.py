@@ -3,7 +3,7 @@ Drawings for the proposed exam questions (one per solution step).
 
     python3 scripts/make_exam_figures.py
 
-Writes figures/EX1_...png to figures/EX8_...png, in the style of make_figures.py.
+Writes figures/EX1_...png to figures/EX7_...png, in the style of make_figures.py.
 """
 import os
 import sys
@@ -158,127 +158,65 @@ def ex4_te_lte_nlte():
 
 
 # ---------------------------------------------------------------- Q2, step 1
-def ex5_bookkeeping():
-    fig, ax = plt.subplots(figsize=(10, 3.0))
-    ax.set_xlim(0, 12); ax.set_ylim(-0.4, 3.6); ax.axis("off")
-    ax.add_patch(Rectangle((2.5, 0.9), 7, 1.4, fc="#e8f1fb", ec=C[0], lw=1.5))
-    ax.text(2.6, 2.02, "path element $ds$", fontsize=9, color=C[0])
-    arrow(ax, (0.3, 1.6), (2.45, 1.6), color="k", lw=3, ms=18); ax.text(0.4, 1.8, r"$I_\nu$ in", fontsize=11)
-    arrow(ax, (9.55, 1.6), (11.7, 1.6), color="k", lw=3, ms=18); ax.text(9.8, 1.8, r"$I_\nu + dI_\nu$ out", fontsize=11)
-    # losses
-    photon(ax, (3.0, 1.35), (3.9, 1.35), C[1]); ax.plot(4.0, 1.35, "o", ms=9, color=C[1])
-    ax.text(3.45, 0.55, "absorption\n(photon → heat)", ha="center", fontsize=9, color=C[1])
-    photon(ax, (4.8, 1.6), (5.6, 3.3), C[1])
-    ax.text(5.75, 3.1, "scattering out", fontsize=9, color=C[1])
-    # gains
-    ax.plot(7.0, 1.4, marker=(8, 2, 0), ms=14, color=C[2], mew=1.5)
-    photon(ax, (7.2, 1.4), (8.2, 1.4), C[2])
-    ax.text(7.5, 0.55, "thermal emission", ha="center", fontsize=9, color=C[2])
-    photon(ax, (9.1, 3.4), (8.6, 1.8), C[2])
-    ax.text(9.3, 2.85, "scattering in\n(from all directions)", fontsize=9, color=C[2])
-    ax.text(6, -0.3, r"losses (red)    gains (green)    $\Rightarrow\ \ dI_\nu/d\tau_\nu = S_\nu - I_\nu$",
-            ha="center", fontsize=10.5)
-    save(fig, "EX5_rte_bookkeeping.png")
+def ex5_mean_free_path():
+    fig, ax = plt.subplots(figsize=(10, 2.4))
+    ax.set_xlim(0, 12); ax.set_ylim(0, 3); ax.axis("off")
+    rng = np.random.default_rng(7)
+    for _ in range(70):
+        ax.plot(rng.uniform(0.2, 11.8), rng.uniform(0.2, 2.8), "o", ms=3, color="#9aa5b1")
+    pts = [(0.6, 1.2), (3.4, 2.2), (5.6, 0.7), (8.5, 1.9), (11.2, 1.0)]
+    for p, q in zip(pts[:-1], pts[1:]):
+        photon(ax, p, q, C[1], lw=1.4)
+    for p in pts[1:-1]:
+        ax.plot(*p, "o", ms=9, color=C[0])
+    ax.annotate("", (5.6, 0.45), (3.4, 0.45), arrowprops=dict(arrowstyle="<->", color="k"))
+    ax.text(4.5, 0.12, r"mean free path $\ell_{\rm ph}=100$ km $=1.0\times10^5$ m", ha="center", fontsize=10)
+    ax.text(8.6, 2.5, "interactions with the solar plasma", fontsize=9.5, color=C[0])
+    save(fig, "EX5_mean_free_path.png")
 
 
 # ---------------------------------------------------------------- Q2, step 2
-def ex6_kirchhoff():
-    fig = plt.figure(figsize=(10, 3.6))
-    gs = fig.add_gridspec(2, 3, height_ratios=[1, 1.05], hspace=0.15, wspace=0.25)
-    x = np.linspace(-1, 1, 600)
-    lines = np.zeros_like(x)
-    for x0, s in ((-0.55, 0.025), (-0.1, 0.02), (0.35, 0.03), (0.7, 0.02)):
-        lines += 40 * np.exp(-((x - x0) / s) ** 2)
-    cont = 1.0 - 0.25 * x   # a smooth continuum
-    hot, cool = 1.0, 0.35
-    cases = [("hot, opaque body", cont, "continuum"),
-             ("thin hot gas, dark sky", hot * (1 - np.exp(-(0.002 + lines * 0.002 * 50))) * cont, "emission lines"),
-             ("cool gas before a hot body", cont * np.exp(-(0.01 + lines)) + cool * cont * (1 - np.exp(-(0.01 + lines))),
-              "absorption lines")]
-    for k, (title, spec, lab) in enumerate(cases):
-        ax = fig.add_subplot(gs[0, k]); ax.set_xlim(0, 4); ax.set_ylim(0, 2); ax.axis("off"); ax.set_aspect("equal")
-        if k in (0, 2):
-            ax.add_patch(Circle((0.8, 1.0), 0.6, color="#e76f51"))
-        if k in (1, 2):
-            ax.add_patch(Ellipse((2.0, 1.0), 0.9, 1.6, fc="#9ec5e8", ec=C[0], ls="--", alpha=0.8))
-        photon(ax, (1.45 if k == 0 else 2.5, 1.0), (3.4, 1.0), C[3])
-        eye(ax, 3.65, 1.0, s=0.18)
-        ax.set_title(title, fontsize=10)
-        ax = fig.add_subplot(gs[1, k])
-        ax.plot(x, spec, color="k", lw=1.4)
-        ax.set_ylim(0, 1.4); ax.set_xticks([]); ax.set_yticks([])
-        ax.set_xlabel(lab, fontsize=10, color=C[1] if k else "k")
-    fig.text(0.5, -0.02, r"slab: $I = I_0 e^{-\tau} + S(1-e^{-\tau})$ — lines appear where $\tau_\nu$ is large",
-             ha="center", fontsize=10.5)
-    save(fig, "EX6_kirchhoff.png")
+def ex6_random_walk():
+    fig, ax = plt.subplots(figsize=(10, 3.3))
+    ax.set_xlim(-1.25, 3.6); ax.set_ylim(-1.1, 1.1); ax.axis("off"); ax.set_aspect("equal")
+    ax.add_patch(Circle((0, 0), 1.0, fc="#fde2b8", ec="#e9a03b", lw=2))
+    ax.plot(0, 0, "*", ms=14, color=C[1])
+    rng = np.random.default_rng(11)
+    xy = np.zeros(2); path = [xy.copy()]
+    while np.hypot(*xy) < 1.0:
+        a = rng.uniform(0, 2 * np.pi); xy = xy + 0.06 * np.array([np.cos(a), np.sin(a)]); path.append(xy.copy())
+    path = np.array(path)
+    ax.plot(path[:, 0], path[:, 1], color=C[0], lw=0.8)
+    arrow(ax, tuple(path[-1]), tuple(path[-1] * 1.25), color=C[0], lw=1.6, ms=10)
+    arrow(ax, (0, 0), (0.0, -0.98), color="k", lw=1.2, ms=10)
+    ax.text(0.05, -0.55, r"$R_\odot$", fontsize=12)
+    ax.text(-0.15, 0.12, "centre", fontsize=9, ha="right")
+    ax.text(1.4, 0.55, r"random walk: after $N$ steps of length $\ell$," "\n" r"the net distance is only $\ell\sqrt{N}$",
+            fontsize=10.5)
+    ax.text(1.4, -0.15, r"$R_\odot = \ell\sqrt{N}\ \Rightarrow\ N = (R_\odot/\ell)^2$" "\n"
+            r"$N = (6.96\times10^8/1.0\times10^5)^2 = 4.84\times10^7$", fontsize=10.5, color=C[1])
+    save(fig, "EX6_random_walk.png")
 
 
 # ---------------------------------------------------------------- Q2, step 3
-def ex7_two_layer():
-    fig, axs = plt.subplots(1, 2, figsize=(10, 3.0), gridspec_kw={"width_ratios": [1, 1.2]})
-    ax = axs[0]
-    ax.set_xlim(0, 5); ax.set_ylim(0, 3.2); ax.axis("off")
-    ax.add_patch(Rectangle((0.2, 0.2), 3.2, 1.5, fc="#e76f51", ec="k"))
-    ax.text(2.3, 0.55, "thick base, 6500 K", ha="center", fontsize=10, color="white")
-    ax.add_patch(Rectangle((0.2, 1.7), 3.2, 0.5, fc="#f4d35e", ec="k"))
-    ax.text(1.05, 1.92, "thin layer, 4500 K", ha="center", fontsize=9.5)
-    photon(ax, (0.9, 0.9), (3.9, 2.75), C[3]); ax.text(0.3, 2.85, "continuum: from the hot base", fontsize=9, color=C[3])
-    photon(ax, (2.4, 1.95), (4.0, 2.55), C[0]); ax.text(3.55, 1.5, "line: from the\ncool layer", fontsize=9, color=C[0])
-    eye(ax, 4.35, 2.65, s=0.2)
-    ax = axs[1]
-    xx = np.linspace(-4, 4, 400)
-    tau = 0.02 + 2.0 * np.exp(-xx ** 2)
-    for bc, col, lab in ((7.551e12 / 3.474e13, C[1], "cooler top: absorption"), (1.6, C[2], "hotter top: emission")):
-        I = np.exp(-tau) + bc * (1 - np.exp(-tau))
-        Ic = np.exp(-0.02) + bc * (1 - np.exp(-0.02))
-        ax.plot(xx, I / Ic, color=col, lw=2.2, label=lab)
-    Bc = 7.551e12 / 3.474e13
-    ax.axhline(Bc / (np.exp(-0.02) + Bc * (1 - np.exp(-0.02))), color=C[1], ls=":", lw=1)
-    ax.annotate("67 % deep", (0, 0.326), (1.4, 0.45), arrowprops=dict(arrowstyle="->"), fontsize=10)
-    ax.text(-3.9, 0.12, "deepest possible (78 %)", fontsize=8.5, color=C[1])
-    ax.set_xlabel(r"distance from line centre [Doppler widths]"); ax.set_ylabel(r"$I/I_{\rm cont}$")
-    ax.set_ylim(0, 1.6); ax.legend(fontsize=9, loc="upper left")
-    ax.set_title(r"H$\alpha$ in the two-layer star", fontsize=10.5)
-    save(fig, "EX7_two_layer_star.png")
-
-
-# ---------------------------------------------------------------- Q2, step 4
-def ex8_limb_darkening():
-    fig, axs = plt.subplots(1, 2, figsize=(10, 3.1), gridspec_kw={"width_ratios": [0.8, 1.4]})
-    ax = axs[0]
-    n = 400
-    yy, xx = np.mgrid[-1:1:n * 1j, -1:1:n * 1j]
-    r2 = xx ** 2 + yy ** 2
-    mu = np.sqrt(np.clip(1 - r2, 0, 1))
-    img = np.where(r2 <= 1, 0.36 + 0.64 * mu, np.nan)
-    ax.imshow(img, cmap="afmhot", vmin=0, vmax=1.15, extent=(-1, 1, -1, 1))
-    ax.set_xticks([]); ax.set_yticks([]); ax.set_frame_on(False)
-    ax.text(0, 0, "centre\n$\\mu = 1$", ha="center", va="center", fontsize=9)
-    ax.annotate("limb, $\\mu\\to0$", (0.97, -0.2), (0.55, -1.25), arrowprops=dict(arrowstyle="->"), fontsize=9,
-                annotation_clip=False)
-    ax.set_title(r"$I(\mu)/I(1) = 0.36 + 0.64\mu$", fontsize=10.5)
-    ax = axs[1]
-    ax.set_xlim(0, 10); ax.set_ylim(-0.2, 3.6); ax.axis("off")
-    grad = np.linspace(0, 1, 100)[:, None]
-    ax.imshow(grad, extent=(0, 10, 0, 2.4), cmap="YlOrRd", origin="upper", aspect="auto")
-    ax.text(9.9, 2.15, "cool (top)", ha="right", fontsize=9); ax.text(9.9, 0.1, "hot (deep)", ha="right", fontsize=9)
-    ax.axhline(2.4, color="k", lw=1)
-    # centre: straight down, reaches tau = 1 deep
-    arrow(ax, (2.0, 0.8), (2.0, 3.3), color=C[0], lw=2)
-    ax.plot(2.0, 0.8, "o", color=C[0], ms=8)
-    ax.text(2.25, 0.75, r"$\tau=1$: $T\approx6300$ K", fontsize=9, color=C[0],
-            bbox=dict(fc="white", ec="none", alpha=0.85, pad=1.5))
-    ax.text(1.0, 3.35, "disk centre", fontsize=9, color=C[0])
-    # limb: oblique ray, reaches tau = 1 along the ray only high up
-    arrow(ax, (5.0, 1.95), (9.6, 3.2), color=C[1], lw=2)
-    ax.plot(5.0, 1.95, "o", color=C[1], ms=8)
-    ax.text(4.0, 1.4, r"vertical $\tau\approx\mu$: $T\approx5150$ K", fontsize=9, color=C[1],
-            bbox=dict(fc="white", ec="none", alpha=0.85, pad=1.5))
-    ax.text(7.6, 3.35, "near the limb", fontsize=9, color=C[1])
-    ax.set_title(r"Eddington–Barbier: $I(0,\mu)\approx S(\tau=\mu)$", fontsize=10.5)
-    save(fig, "EX8_limb_darkening.png")
+def ex7_escape_time():
+    fig, ax = plt.subplots(figsize=(10, 2.6))
+    R, c = 6.96e8, 3.00e8
+    rows = [("straight flight, $R_\\odot/c$", R / c, C[2]),
+            ("random walk, $\\ell = 100$ km (this question)", R ** 2 / (1e5 * c), C[1]),
+            ("random walk, $\\ell \\approx 1$ cm (real interior)", R ** 2 / (1e-2 * c), C[5])]
+    labels = ["2.3 s", "$1.6\\times10^4$ s $\\approx$ 4.5 h", "$1.6\\times10^{11}$ s $\\approx$ 5000 yr"]
+    for k, (name, t, col) in enumerate(rows):
+        ax.barh(k, np.log10(t), color=col, height=0.55)
+        ax.text(np.log10(t) + 0.15, k, labels[k], va="center", fontsize=10)
+    ax.set_yticks(range(3)); ax.set_yticklabels([r[0] for r in rows], fontsize=10)
+    ax.invert_yaxis(); ax.set_xlim(0, 14.5)
+    ax.set_xlabel(r"$\log_{10}$(time / s)")
+    ax.set_title(r"$t = N\ell/c = R_\odot^2/(\ell c)$: a smaller mean free path means a much longer escape",
+                 fontsize=10.5)
+    save(fig, "EX7_escape_time.png")
 
 
 if __name__ == "__main__":
     ex1_intensity_flux(); ex2_optical_depth(); ex3_blackbody(); ex4_te_lte_nlte()
-    ex5_bookkeeping(); ex6_kirchhoff(); ex7_two_layer(); ex8_limb_darkening()
+    ex5_mean_free_path(); ex6_random_walk(); ex7_escape_time()
