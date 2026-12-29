@@ -24,14 +24,6 @@
 
 {\color{qblue}\Large\bfseries Proposed Exam Questions --- Radiative Transfer, Lectures RT1--RT4}
 
-\medskip
-Two questions, 25 marks each (half of a 100-mark paper), about 25 minutes each.
-Each solution is given in five ordered steps that follow the order of the question, with the marks for each step.
-
-\textbf{Given:} $\sigma = 5.67\times10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}$;\quad
-Wien constant $2.90\times10^{-3}\ \mathrm{m\,K}$;\quad
-the Sun's effective temperature is $5772\ \mathrm{K}$.
-
 \noindent\rule{\linewidth}{0.6pt}
 
 % ---------------------------------------------------------------------------
@@ -39,12 +31,12 @@ the Sun's effective temperature is $5772\ \mathrm{K}$.
 
 Explain how radiation is described and how it interacts with matter: intensity and flux,
 optical depth and source function, the black body (apply Wien's and Stefan--Boltzmann's laws
-to the Sun), stimulated emission and masers, and the difference between TE, LTE and non-LTE.
+to the Sun), and the difference between TE, LTE and non-LTE.
 
 \begin{answer}
 \textbf{Solution}
 \begin{enumerate}
-\step{Intensity and flux}{5}
+\step{Intensity and flux}{6}
 The specific intensity $I_\nu$ is the brightness of one beam: energy per unit area, time,
 frequency and solid angle. The flux is the net energy crossing a surface from all directions,
 $F_\nu = \oint I_\nu\cos\theta\,d\Omega$. With distance the flux falls as $1/r^2$, but so does the
@@ -53,7 +45,7 @@ solid angle of the source, so the intensity is constant in empty space:
   \frac{dI_\nu}{ds} = 0 .
 \]
 
-\step{Optical depth and source function}{5}
+\step{Optical depth and source function}{6}
 The optical depth counts mean free paths, $d\tau_\nu = \alpha_\nu\,ds$: a thin medium
 ($\tau\ll1$) lets the background through, a thick one ($\tau\gg1$) hides it. The source function
 $S_\nu = j_\nu/\alpha_\nu$ is the brightness the gas imposes on a beam, because
@@ -62,7 +54,7 @@ $S_\nu = j_\nu/\alpha_\nu$ is the brightness the gas imposes on a beam, because
 \]
 so a thick medium shows its own source function, $I_\nu\to S_\nu$.
 
-\step{The black body and the Sun}{5}
+\step{The black body and the Sun}{7}
 A black body absorbs everything, and its spectrum, the Planck function $B_\nu(T)$, depends only
 on temperature. Wien's law and the Stefan--Boltzmann law give, for the Sun,
 \[
@@ -72,17 +64,7 @@ on temperature. Wien's law and the Stefan--Boltzmann law give, for the Sun,
 \]
 and a star twice as hot emits $2^4 = 16$ times more power per square metre.
 
-\step{Stimulated emission and masers}{5}
-Atoms absorb, emit spontaneously, and emit by stimulation, in which a passing photon triggers
-an identical twin. Stimulated emission grows with the light present but adds photons, so it
-acts as negative absorption:
-\[
-  \alpha_\nu \propto n_1\left(1 - \frac{g_1 n_2}{g_2 n_1}\right).
-\]
-With more atoms in the upper level (a population inversion), $\alpha_\nu<0$ and the beam is
-amplified: a maser.
-
-\step{TE, LTE and non-LTE}{5}
+\step{TE, LTE and non-LTE}{6}
 \textbf{TE:} matter and light share one temperature, $I_\nu = B_\nu$ (the solar core).
 \textbf{LTE:} collisions keep only the matter at the local temperature, so $S_\nu = B_\nu(T)$,
 but the escaping light has $I_\nu\neq B_\nu$ (the solar photosphere).
@@ -96,12 +78,12 @@ but the escaping light has $I_\nu\neq B_\nu$ (the solar photosphere).
 
 Explain how the transfer equation is built and solved, and how it explains stellar spectra:
 gains and losses, the uniform-slab solution and Kirchhoff's laws, why stars show absorption
-lines, limb darkening, and why scattering makes $S<B$ near the surface.
+lines, and limb darkening.
 
 \begin{answer}
 \textbf{Solution}
 \begin{enumerate}
-\step{Building the transfer equation}{5}
+\step{Building the transfer equation}{6}
 Along a beam, change $=$ gains $-$ losses. Photons are lost by absorption and scattering out,
 and gained by thermal emission and scattering in:
 \[
@@ -110,7 +92,7 @@ and gained by thermal emission and scattering in:
 The intensity relaxes to $S_\nu$ over about one optical depth. Scattering in brings light from
 all directions, so no ray can be solved alone, and the equation is hard to solve.
 
-\step{The slab solution and Kirchhoff's laws}{5}
+\step{The slab solution and Kirchhoff's laws}{6}
 For a uniform slab with background $I_0$,
 \[
   I = I_0\,e^{-\tau} + S\left(1 - e^{-\tau}\right),
@@ -121,7 +103,7 @@ Hence Kirchhoff's laws: an opaque hot body gives a continuum; thin gas on a dark
 ($I_0 = 0$) gives emission lines; gas in front of a brighter background ($I_0>S$) gives
 absorption lines.
 
-\step{Absorption lines and the two-layer star}{5}
+\step{Absorption lines and the two-layer star}{7}
 Stars show absorption lines because their temperature falls outward: at line frequencies we
 see higher, cooler gas. For a $6500\ \mathrm{K}$ base under a $4500\ \mathrm{K}$ layer
 ($\tau = 0.02$ in the continuum, $2.02$ at line centre),
@@ -131,7 +113,7 @@ see higher, cooler gas. For a $6500\ \mathrm{K}$ base under a $4500\ \mathrm{K}$
 \]
 If the top were hotter, as in a chromosphere, the lines would appear in emission.
 
-\step{Eddington--Barbier and limb darkening}{5}
+\step{Eddington--Barbier and limb darkening}{6}
 \[
   I(0,\mu)\approx S(\tau = \mu), \qquad F(0)\approx\pi\,S(\tau = 2/3) .
 \]
@@ -139,14 +121,6 @@ Near the limb ($\mu\to0$) we see higher, cooler layers, so the limb is darker. T
 darkening at $500\ \mathrm{nm}$ shows $T$ rising from about $5150\ \mathrm{K}$ at the surface to
 $6300\ \mathrm{K}$ at $\tau = 1$: the Sun is not isothermal.
 
-\step{Scattering and the $\sqrt{\varepsilon}$ law}{5}
-With scattering, $S = \varepsilon B + (1-\varepsilon)J$. Photons escape near the surface, so
-$J<B$ and therefore $S<B$, even in an isothermal gas:
-\[
-  S(0) = \sqrt{\varepsilon}\,B, \qquad \tau_{\rm th}\sim\frac{1}{\sqrt{\varepsilon}} .
-\]
-For $\varepsilon = 10^{-4}$: $S(0) = 0.01\,B$ and $\tau_{\rm th}\sim100$, so strong-line cores are
-darker than LTE predicts.
 \end{enumerate}
 \end{answer}
 
